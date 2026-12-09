@@ -114,6 +114,43 @@ html.lang-en .wd .zh,html.lang-zh .wd .en{display:none}
 @media(prefers-reduced-motion:reduce){.conf{display:none}.tw{animation:none}button,.mini,.bar i{transition:none}}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.card{min-height:0}}
 @media(max-width:600px){.card svg.sig{width:150px;height:150px}.stat{grid-template-columns:6.4em minmax(0,1fr) 3em}.wrap{margin-top:-16px}}
+
+.sys{margin-bottom:30px}
+.formula{border-radius:22px;padding:16px 20px;margin-bottom:14px;font-weight:600}
+.formula b{color:var(--teal)}
+.ladder{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ladder button{background:var(--glass);color:var(--ink);border:1.5px solid var(--edge);border-bottom:5px solid var(--c);box-shadow:none;font-size:15px}
+.ladder button[aria-pressed=true]{background:linear-gradient(180deg,#62b6d8,#3a86ad);color:#fff}
+.ladder button .zh{color:inherit;margin-left:.3em}
+.layer{border-radius:28px;padding:clamp(18px,3vw,30px);border-top:6px solid var(--c);display:flex;flex-direction:column;gap:14px}
+.layer h2{font-size:clamp(26px,3.4vw,36px)}
+.layer .q{font:700 19px/1.35 Quicksand,'PingFang SC',sans-serif;color:var(--teal)}
+.layer .q .zh{color:var(--teal)}
+.steps{display:grid;gap:14px}
+.step{background:var(--glass2);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:10px}
+.step h3{font-size:21px;line-height:1.3}
+.step h3 .no{font:700 13px Quicksand,sans-serif;background:var(--c);color:#1d3557;border-radius:999px;padding:3px 10px;margin-right:8px;vertical-align:middle}
+.step h3 .no .zh{color:#1d3557;font-size:1em;margin-left:0}
+.step p{margin:0}
+.quote{border-left:4px solid var(--gold);padding:6px 0 6px 14px;margin:0 0 8px}
+.quote .o{font:700 17px/1.5 Nunito,'PingFang SC','Microsoft YaHei',serif;display:block}
+.quote .t{display:block;color:var(--soft);margin-top:2px}
+.quote cite{display:block;font-size:13px;color:var(--soft);font-style:normal;margin-top:4px}
+.step details summary{cursor:pointer;font:700 14px Quicksand,sans-serif;color:var(--teal);min-height:32px}
+.bks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bks>span{background:var(--glass);border:1px solid var(--edge);border-radius:999px;padding:4px 10px;font-size:13px}
+.bks .zh{display:inline;color:inherit;margin:0}
+.bks .en+.zh{margin-left:.4em}
+.vtw{overflow-x:auto}
+.vt{width:100%;border-collapse:collapse;font-size:14px}
+.vt th,.vt td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--line)}
+.vt th{font:700 13px Quicksand,sans-serif;color:var(--teal)}
+.vt td .zh{display:block}
+.tag.sysl{background:var(--glass2);color:var(--teal);border:1px solid var(--line);cursor:pointer}
+.tag.sysl .zh{color:var(--teal)}
+html:not(.lang-zh):not(.lang-en) :is(.small,.q,summary,.vt th,.step h3,.pill,.tag,.ladder button) .zh{margin-left:.45em}
+html:not(.lang-zh):not(.lang-en) .step .box h3 .zh{display:block;margin:2px 0 0;font-size:.8em}
+@media(max-width:600px){.vt{min-width:600px}}
 </style>
 </head>
 <body>
@@ -136,10 +173,17 @@ html.lang-en .wd .zh,html.lang-zh .wd .en{display:none}
   <header class="top">
     <div>
       <h1>Idea Gym <span class="zh h1z">思想健身房</span></h1>
-      <p><span class="en">One overlooked idea a day from the classics. Read it, answer the question, do the small action, level up.</span><span class="zh">每天一个经典里被大众忽略的理念。读懂它，回答问题，做一个小行动，升级。</span></p><div class="langs" id="langs"><button class="chip" data-l="both">双语</button><button class="chip" data-l="zh">中文</button><button class="chip" data-l="en">English</button></div>
+      <p><span class="en">A system, not a quote wall: first read the version of the era, then train five abilities layer by layer. 238 classic books sit under the principles they support. Each day: one idea, one question, one 15-minute drill.</span><span class="zh">不是名言墙，是一套体系：先看懂时代的版本，再一层一层练五项能力。238 本经典书挂在它们支撑的原理下面。每天：一个理念、一个问题、一个 15 分钟练习。</span></p><div class="langs" id="langs"><button class="chip" data-l="both">双语</button><button class="chip" data-l="zh">中文</button><button class="chip" data-l="en">English</button></div>
     </div>
     <div class="lvl" id="lvl"></div>
   </header>
+
+  <section class="sys" id="sys">
+    <div class="libhead"><h2><span class="en">The System</span><span class="zh">体系</span></h2><span class="pill" id="bkcount"></span></div>
+    <div class="formula glass" id="formula"></div>
+    <div class="ladder" id="ladder" role="group" aria-label="Layers"></div>
+    <article class="layer glass" id="layer"></article>
+  </section>
 
   <section class="hero">
     <article class="card" id="card" aria-live="polite"></article>
@@ -373,7 +417,7 @@ function renderCard(){
   const [a,book,au,t,why,q,act]=D[cur];const z=Z[cur];const ab=AB[a];const got=!!S.done[cur];
   const card=$('card');card.style.setProperty('--c',ab.c);
   card.innerHTML='<svg class="sig" viewBox="0 0 260 260" aria-hidden="true">'+sig[a]+'</svg>'+
-  '<div class="meta"><span class="tag">'+(cur===todayIdx?bl("Today's idea",'今日理念'):bl('Idea '+(cur+1)+' of '+D.length,'第 '+(cur+1)+' / '+D.length+' 张'))+'</span><span class="tag l">'+bl(ab.n+' · '+ab.d,AZ[a][0]+' · '+AZ[a][1])+'</span></div>'+
+  '<div class="meta"><span class="tag">'+(cur===todayIdx?bl("Today's idea",'今日理念'):bl('Idea '+(cur+1)+' of '+D.length,'第 '+(cur+1)+' / '+D.length+' 张'))+'</span><span class="tag l">'+bl(ab.n+' · '+ab.d,AZ[a][0]+' · '+AZ[a][1])+'</span>'+(PID[bookPid[book]]?'<span class="tag sysl" data-p="'+bookPid[book]+'">'+bl('System '+bookPid[book]+': '+PID[bookPid[book]][1].n[0],'体系 '+bookPid[book]+'：'+PID[bookPid[book]][1].n[1])+'</span>':'')+'</div>'+
   '<h2>'+bl(t,z[0])+'</h2><div class="book">'+bl(book+', '+au,'《'+bz(book)+'》，'+au)+'</div>'+
   '<div class="box"><h3>'+bl('What most people miss','大众忽略的点')+'</h3><p>'+bl(why,z[1])+'</p></div>'+
   '<div class="box"><h3>'+bl('Think','思考')+'</h3><p>'+bl(q,z[2])+'</p><label for="note" class="small" style="display:block;margin:8px 0 4px">'+bl('Your answer, saved in this browser','写下你的回答（只保存在本浏览器）')+'</label><textarea id="note">'+esc(S.notes[cur]||'')+'</textarea></div>'+
@@ -445,6 +489,170 @@ function renderWeek(){
 renderWeek();
 function renderAll(){renderCard();renderStats();renderDeck()}
 $('q').addEventListener('input',renderDeck);
+// ===== The System 体系 =====
+// Layer 0 (Version) decides WHERE to play; layers 1-5 decide HOW well you play.
+const SYS=[
+{k:'V',n:['Read the version','看懂版本'],no:'0',c:'var(--gold)',
+ role:['Every era has its meta. One version, one set of gods: the people who rise are the ones whose skills match where money, technology and policy are flowing. History does not copy itself, but the patterns repeat, so past versions are the cheapest guide you have.','一代版本一代神。每个时代都有自己的“版本”：资金、技术、政策往哪里流，哪类人就起来。历史不会原样重来，但规律会反复出现，所以过去的版本是你最便宜的攻略。'],
+ qs:['Which version am I in, and who wins in it?','我在哪个版本？这个版本里谁赢？'],
+ P:[
+ {id:'V1',n:['History rhymes: cycles come back','历史押韵：周期会回来'],
+  why:['Debt builds up, prices rise, people say this time is different, then the bust comes. It has happened in 1929 America, 1990 Japan and many times before. Knowing the shape of the cycle tells you what stage you are in and what usually comes next. It does not tell you the date.','借债越来越多，价格越涨越高，大家都说“这次不一样”，然后泡沫破裂。1929 年的美国、1990 年的日本，以及更早很多次，都是这个形状。知道周期的形状，你就知道自己在哪个阶段、下一步通常是什么，但它不告诉你具体日期。'],
+  o:['Those who cannot remember the past are condemned to repeat it.','不记得过去的人，注定要重蹈覆辙。','George Santayana, The Life of Reason, 1905'],
+  o2:['鉴于往事，有资于治道。','借鉴过去的事，帮助治理现在。（宋神宗为《资治通鉴》赐名之意）','《资治通鉴》书名由来'],
+  d:['Pick one past bust (Japan 1990, US 2008). Write: what did people believe at the top, and what is the same belief today?','选一次历史泡沫（日本 1990 或美国 2008），写下：顶部时大家相信什么？今天有没有同样的信念？']},
+ {id:'V2',n:['Find the son of the version: follow the flow','找版本之子：跟着资源流向走'],
+  why:['Each technology wave first draws in money and talent, then spreads into every industry. The people who win are near the new flow: shovel sellers in a gold rush, chip makers in AI. You do not need to invent the wave. You need to stand where it passes and offer a skill it needs.','每一次技术浪潮，先吸走资金和人才，再扩散到所有行业。赢家往往站在新流向旁边：淘金热里卖铲子的，AI 浪潮里做芯片的。你不用发明浪潮，你要站在它经过的地方，提供它需要的技能。'],
+  o:['天下熙熙，皆为利来；天下攘攘，皆为利往。','All under heaven bustle, coming for profit; all under heaven jostle, going for profit.','司马迁《史记·货殖列传》'],
+  d:['List three industries money is flowing into in 2026 (e.g. going overseas, AI hardware, new energy). For each, write which finance job they hire.','列出 2026 年资金正在流入的三个行业（如出海、AI 硬件、新能源），每个写一句：它们需要什么样的财务岗位？']},
+ {id:'V3',n:['Version change: the old gods fall first','版本更替：旧神最危险'],
+  why:['When the version changes, those best adapted to the old one are hurt most, because their habits and status are built on it. Japan\'s big banks and lifetime-job graduates after 1990 are the classic case. So switch class before you are forced to, while your old skill still pays.','版本一换，最适应旧版本的人受伤最重，因为他们的习惯和地位都建在旧版本上。1990 年后日本的大银行和终身雇佣的毕业生就是典型。所以要在被迫之前“转职”，趁旧技能还能赚钱时就布局新技能。'],
+  o:['Only the paranoid survive.','只有偏执狂才能生存。','Andrew Grove, Only the Paranoid Survive, 1996'],
+  d:['Write which part of your current job AI or automation will do in 3 years, and which part it will not.','写下：你现在的工作里，哪部分三年内会被 AI 或自动化做掉？哪部分不会？']}
+ ]},
+{k:'A',n:['Awareness','意识'],no:'1',c:'var(--A)',
+ role:['Once you know the version, you must see your own position in it clearly. Awareness is the minimap: reality as it is, people as they are rewarded, chances as they really are, and a battlefield you choose on purpose.','知道版本以后，还要看清自己在版本里的位置。意识就是小地图：看清现实本来的样子、人被什么激励、事情真实的概率，再主动选战场。'],
+ qs:['Am I seeing the game as it is?','我看到的是局势本来的样子吗？'],
+ P:[
+ {id:'A1',n:['See reality, do not fool yourself','看清现实，不骗自己'],
+  why:['Every later step depends on this one. If you misread your position, effort only makes you go faster in the wrong direction. The hardest person to see clearly is yourself.','后面所有步骤都靠这一步。位置看错了，越努力就越快地走错方向。最难看清的，恰恰是你自己。'],
+  o:['The first principle is that you must not fool yourself, and you are the easiest person to fool.','第一原则是：你绝不能骗自己，而你恰恰是最容易被骗的人。','Richard Feynman, Caltech commencement “Cargo Cult Science”, 1974'],
+  o2:['知彼知己，百战不殆。','了解对手也了解自己，打一百次仗也不会有危险。','《孙子兵法·谋攻篇》'],
+  d:['Write one belief about your career you have never checked with data. Find one fact today that tests it.','写下一个你从没用数据验证过的职业判断，今天找一个事实去检验它。']},
+ {id:'A2',n:['Read incentives and human nature','看懂激励和人性'],
+  why:['After you see the situation, see the players. People mostly do what they are rewarded for and what makes them look good. Once you know someone\'s incentive, their behaviour stops being confusing, and you can predict it.','看清局势以后，再看清局里的人。人大多做“被奖励的事”和“让自己好看的事”。知道一个人的激励，他的行为就不再让你困惑，而且可以预测。'],
+  o:['Never, ever, think about something else when you should be thinking about the power of incentives.','永远不要在应该考虑激励的力量时，去想别的东西。','Charlie Munger, “The Psychology of Human Misjudgment”, 1995'],
+  d:['Pick your boss and two colleagues. Write one line each: what are they rewarded and blamed for?','选你的上级和两位同事，各写一句：他们因什么被奖励、因什么被追责？']},
+ {id:'A3',n:['Think in probabilities and systems','用概率和系统想问题'],
+  why:['Knowing people is not enough. Outcomes mix skill and luck, and parts of a system push back on each other. Judge a decision by the process and the odds, not by one result, and look for feedback loops instead of single causes.','只懂人还不够。结果是能力和运气的混合，系统的各部分会互相反馈。评价决策要看过程和概率，而不是看一次结果；找原因要找反馈回路，而不是单一原因。'],
+  o:['Invert, always invert.','反过来想，总是反过来想。','Charlie Munger, quoting Carl Jacobi'],
+  d:['For one decision this week, write the probability you give each outcome, and what would change your mind.','给本周的一个决定写下：每种结果你估计的概率是多少？什么信息会让你改主意？']},
+ {id:'A4',n:['Choose your battlefield','主动选战场'],
+  why:['With a clear picture, you pick where to fight. Good strategy is choosing a place where your strengths count and the competition is thin, then focusing there. Most people never choose, so they fight everywhere and win nowhere.','看清以后，才能选在哪里打。好战略就是：选一个你的长处管用、竞争又不那么拥挤的地方，然后集中火力。大多数人从不主动选择，于是到处打、哪里都赢不了。'],
+  o:['The core of strategy work is always the same: discovering the critical factors in a situation and designing a way of coordinating and focusing actions to deal with those factors.','战略工作的核心永远相同：找出局势里的关键因素，并设计一种协调、聚焦的行动去应对它们。','Richard Rumelt, Good Strategy Bad Strategy, 2011'],
+  d:['Write the one niche where finance + your other skills (Python, SAP, writing, overseas plant) make you rare.','写下一个细分位置：财务加上你的其他技能（Python、SAP、写作、海外工厂经验）会让你变得稀缺。']}
+ ]},
+{k:'G',n:['Growth','发育'],no:'2',c:'var(--G)',
+ role:['Awareness picks the lane; growth is what you farm in it. Compounding rewards whoever keeps going longest, so the goal is a skill stack that is rare, then turning it into assets that grow without you.','意识选好了路，发育就是在这条路上打钱。复利奖励坚持最久的人，所以目标是：先练出稀缺的技能组合，再把它变成不靠你也能增长的资产。'],
+ qs:['What am I building that will still pay in ten years?','我在积累什么十年后还值钱的东西？'],
+ P:[
+ {id:'G1',n:['Compounding: let time work for you','复利：让时间站在你这边'],
+  why:['Small, steady gains over a long time beat big bursts. This applies to money, skills, health and trust. The two enemies are stopping too early and big losses that reset you to zero, which is why the mindset layer protects this one.','长期、稳定的小增长胜过一时的大爆发，钱、技能、健康、信任都一样。复利的两个敌人：太早停下，和一次把你清零的大亏损。这也是为什么第 5 层“心态”要保护这一层。'],
+  o:['Someone\'s sitting in the shade today because someone planted a tree a long time ago.','今天有人能坐在树荫下，是因为很久以前有人种了一棵树。','Warren Buffett'],
+  o2:['不积跬步，无以至千里；不积小流，无以成江海。','不积累一步半步，就到不了千里之外；不汇集细流，就成不了江海。','《荀子·劝学》'],
+  d:['Write the three things you will still be doing every week in 2030. Cut one thing you keep restarting.','写下 2030 年你每周仍会做的三件事。删掉一件你总是半途重来的事。']},
+ {id:'G2',n:['Build a rare skill stack','练出稀缺的技能组合'],
+  why:['Compounding needs something worth compounding. Being top 1% at one thing is very hard; being good at two or three things that rarely go together is much easier and often more valuable. Deliberate practice, not hours, is what makes a skill grow.','复利需要值得复利的东西。在一件事上做到前 1% 很难；把两三项很少同时出现的能力做到不错，容易得多，而且往往更值钱。让技能增长的是刻意练习，不是时长。'],
+  o:['Be so good they can\'t ignore you.','好到让他们无法忽视你。','Steve Martin, quoted in Cal Newport, So Good They Can\'t Ignore You, 2012'],
+  d:['Pick one skill in your stack (e.g. Python+SAP analysis). Practise its hardest 20% for 15 minutes today.','从你的技能组合里选一项（如 Python+SAP 分析），今天花 15 分钟练它最难的那 20%。']},
+ {id:'G3',n:['Turn skills into assets','把能力变成资产'],
+  why:['A skill sold by the hour stops when you stop. An asset keeps working: code, writing, a reputation, a product, savings. Leverage that needs no one\'s permission (code and media) is the version\'s gift to ordinary people.','按小时卖的技能，你停它就停。资产会自己工作：代码、作品、口碑、产品、存款。不需要别人批准的杠杆（代码和内容），是这个版本给普通人的礼物。'],
+  o:['Code and media are permissionless leverage.','代码和媒体是不需要许可的杠杆。','Naval Ravikant, “How to Get Rich” thread, 2018'],
+  d:['Choose one thing you built (the asset-ledger script, a novel chapter) and make it reusable or public this week.','选一件你做过的东西（资产台账脚本、小说一章），本周把它做成可复用或公开的版本。']}
+ ]},
+{k:'E',n:['Execution','操作'],no:'3',c:'var(--E)',
+ role:['Growth is the plan; execution turns it into results. Know the end goal, build systems instead of relying on willpower, measure output not effort, and learn by doing.','发育是计划，操作把计划变成结果。先定终点，用系统代替意志力，看产出而不是忙碌，在做中学。'],
+ qs:['What did I actually ship this week?','这周我真正交付了什么？'],
+ P:[
+ {id:'E1',n:['Start with the end, do the one thing','以终为始，只做最重要的事'],
+  why:['Execution begins with choosing. If you do not decide the end, every urgent request decides for you. Pick the few things that move the result most and say no to the rest.','操作从选择开始。你不定终点，每一个紧急的请求都会替你决定。挑出最能推动结果的那几件事，其余的说不。'],
+  o:['Begin with the end in mind.','以终为始。','Stephen Covey, The 7 Habits of Highly Effective People, 1989'],
+  d:['Write the one result that would make this month a win. Block 2 hours for it before anything else.','写下一件“做到了本月就算赢”的事，先给它锁定 2 小时。']},
+ {id:'E2',n:['Systems beat willpower','系统胜过意志力'],
+  why:['You are tired every day, so do not rely on willpower. Make the right action the easy, default one: a fixed time, a checklist, a trigger. A small system run daily beats a big plan run once.','你每天都很累，所以别靠意志力。让正确的动作变成最容易的默认动作：固定时间、清单、触发点。每天运转的小系统，胜过只执行一次的大计划。'],
+  o:['You do not rise to the level of your goals. You fall to the level of your systems.','你不会上升到目标的高度，你只会跌落到系统的水平。','James Clear, Atomic Habits, 2018'],
+  d:['Attach this 15-minute drill to something you already do every day (coffee, commute). Write the trigger.','把每天 15 分钟练习挂在一件你每天都会做的事后面（咖啡、通勤），写下这个触发点。']},
+ {id:'E3',n:['Output and leverage','看产出，用杠杆'],
+  why:['Busy is not productive. A manager\'s output is the output of the team and the systems they influence. Look for the step with the highest leverage: one template, one automation, one meeting that changes ten later ones.','忙碌不等于产出。经理的产出，是他影响到的团队和系统的产出。找杠杆最高的那一步：一个模板、一次自动化、一场改变后面十场会的会议。'],
+  o:['A manager\'s output = the output of his organization + the output of the neighboring organizations under his influence.','经理人的产出 = 他所管组织的产出 + 受他影响的相邻组织的产出。','Andrew Grove, High Output Management, 1983'],
+  d:['List your weekly tasks. Mark the one that, if automated or templated, saves the most hours. Start it.','列出每周任务，标出“一旦自动化或模板化就最省时”的那一件，开始做。']},
+ {id:'E4',n:['Knowing and doing are one: iterate','知行合一，快速迭代'],
+  why:['Knowing without doing is not yet knowing. Build a small version, test it on reality, learn, repeat. Each loop feeds back into awareness (layer 1), which is how the system turns.','知道了却不做，就是还不知道。先做一个小版本，拿到现实里检验，学到东西，再来一轮。每一轮都回馈给第 1 层“意识”，整个体系就这样转起来。'],
+  o:['知而不行，只是未知。','知道却不去做，其实就是还不知道。','王阳明《传习录》'],
+  d:['Take one idea from this page. Do the smallest real test of it today and write what happened.','从本页选一个理念，今天做一个最小的真实测试，写下结果。']}
+ ]},
+{k:'T',n:['Teamwork','配合'],no:'4',c:'var(--T)',
+ role:['One player cannot carry a whole match. Teamwork multiplies everything above: understand people first, explain clearly, handle conflict, and become someone others trust. This is your weakest layer, so it gets two days a week.','一个人带不动整局。配合会放大上面所有层：先理解人，再讲清楚，能处理冲突，最后成为别人信任的人。这是你最弱的一层，所以每周练两天。'],
+ qs:['Who wants me to win, and why?','谁希望我赢？为什么？'],
+ P:[
+ {id:'T1',n:['Understand people first','先理解人'],
+  why:['People do not cooperate with someone who does not understand them. Listen to find what they care about before you make your point. This is the base of every other teamwork skill.','人不会和不理解自己的人合作。先听，弄清对方在乎什么，再说你的观点。这是所有配合技能的地基。'],
+  o:['Seek first to understand, then to be understood.','先理解别人，再求被别人理解。','Stephen Covey, The 7 Habits of Highly Effective People, 1989'],
+  o2:['己所不欲，勿施于人。','自己不想要的，不要强加给别人。','《论语·颜渊》'],
+  d:['In your next talk, ask two questions before giving any opinion. Write what you learned.','下一次谈话，先问两个问题再发表意见，写下你学到了什么。']},
+ {id:'T2',n:['Say it clearly, make it move people','说清楚，说得动'],
+  why:['Understanding must be turned into words others can act on. Lead with the conclusion, support it with a few reasons, and connect it to what the listener cares about. In finance, this is what separates a report from a recommendation.','理解了之后，要变成别人能行动的话。先说结论，再用几条理由支撑，并和听的人在乎的事连起来。在财务里，这就是“报表”和“建议”的区别。'],
+  o:['Talk in terms of the other person\'s interests.','用对方感兴趣的事情来谈话。','Dale Carnegie, How to Win Friends and Influence People, 1936'],
+  d:['Rewrite your last report email: conclusion in the first line, three reasons, one ask.','重写你上一封报告邮件：第一句是结论，接三条理由，最后一个请求。']},
+ {id:'T3',n:['Handle conflict and negotiate','处理冲突，会谈判'],
+  why:['Clear words still meet disagreement. Separate the person from the problem, look for interests behind positions, and stay calm when it gets tense. Forwarder claims and margin talks are daily practice for this.','说清楚了，也还会有分歧。把人和问题分开，找立场背后的利益，在紧张时保持冷静。你的货代索赔、毛利讨论，就是每天的谈判练习场。'],
+  o:['Separate the people from the problem.','把人和问题分开。','Roger Fisher & William Ury, Getting to Yes, 1981'],
+  d:['For one open dispute, write each side\'s real interest (not position) in one line.','选一个正在进行的分歧，各写一句双方真正的利益（不是立场）。']},
+ {id:'T4',n:['Become someone people trust','成为别人信任的人'],
+  why:['The top of this layer is trust: people bring you chances because you are reliable, generous and own your mistakes. Trust is the compounding of teamwork, and it links back to growth (layer 2).','这一层的顶端是信任：因为你靠谱、愿意给予、敢认错，别人会把机会带给你。信任就是配合的复利，它又连回第 2 层“发育”。'],
+  o:['The best way to get what you want is to deserve what you want.','得到你想要的东西，最好的办法是让自己配得上它。','Charlie Munger, USC Law commencement, 2007'],
+  d:['Do one useful thing for a colleague this week without being asked. Note how they respond.','本周主动为一位同事做一件有用的事，不用对方开口。记下对方的反应。']}
+ ]},
+{k:'M',n:['Mindset','心态'],no:'5',c:'var(--M)',
+ role:['Mindset keeps all other layers running. You cannot compound if you quit or burn out. Separate what you control, find meaning in hard times, recover your energy, and above all do not get knocked out of the game.','心态让其他所有层持续运转。你中途放弃或累垮了，就谈不上复利。分清能控与不能控，在逆境里找到意义，给自己回城回血，最重要的是：别出局。'],
+ qs:['Am I still in the game, and recovering?','我还在局里吗？有在回血吗？'],
+ P:[
+ {id:'M1',n:['Separate what you can and cannot control','分清能控与不能控'],
+  why:['Much of your tiredness comes from worrying about what you cannot change: the market, your boss, the past. Put your energy only where your actions matter. This is not giving up; it is aiming.','你很多的累，来自担心改变不了的事：市场、上级、过去。把精力只放在你的行动有用的地方。这不是放弃，而是瞄准。'],
+  o:['Some things are within our power, while others are not.','有些事在我们能力之内，有些则不在。','Epictetus, Enchiridion, ch. 1'],
+  d:['Write today\'s worries in two columns: can control / cannot control. Act on one item in the first column.','把今天的担心分两列：能控制 / 不能控制。对第一列的一件事采取行动。']},
+ {id:'M2',n:['Find meaning, become antifragile','找到意义，越挫越强'],
+  why:['Setbacks are certain. What decides the outcome is the meaning you give them and whether you learn from them. Your PhD detour and the move to Serbia are material, not wasted time, if you turn them into skill and story.','挫折是必然的。决定结局的，是你赋予它的意义，以及你能不能从中学到东西。读博的弯路、来塞尔维亚，只要变成能力和故事，就是素材，不是浪费。'],
+  o:['Everything can be taken from a man but one thing: the last of the human freedoms, to choose one\'s attitude in any given set of circumstances.','人的一切都可以被夺走，唯独一样不能：在任何境遇中选择自己态度的自由。','Viktor Frankl, Man\'s Search for Meaning, 1946'],
+  o2:['天将降大任于是人也，必先苦其心志，劳其筋骨。','上天要把重任交给一个人，必定先让他内心痛苦、筋骨劳累。','《孟子·告子下》'],
+  d:['Write one past setback and one skill or story it gave you.','写一次过去的挫折，以及它给你带来的一项能力或一个故事。']},
+ {id:'M3',n:['Go back to base: recover energy','回城回血：恢复精力'],
+  why:['In a game you go back to base to heal; in life it is sleep, exercise and real rest. Energy, not time, is your real limit. Skipping recovery to work more is how strong players lose.','游戏里要回城回血；生活里就是睡眠、运动和真正的休息。真正的上限是精力，不是时间。为了多干活而不回血，强玩家就是这样输的。'],
+  o:['Manage energy, not time.','管理精力，而不是时间。','Jim Loehr & Tony Schwartz, The Power of Full Engagement, 2003'],
+  d:['Tonight: screens off 30 minutes before bed. Tomorrow write how you slept.','今晚睡前 30 分钟不看屏幕，明天写下睡得怎么样。']},
+ {id:'M4',n:['Do not get knocked out','先求不败，别出局'],
+  why:['The final rule protects all the others: avoid the mistakes you cannot recover from. Debt you cannot pay, health you cannot rebuild, trust you cannot regain. Stay in the game and the compounding in layer 2 does the rest.','最后一条规则保护其他所有规则：避开无法挽回的错误。还不起的债、救不回的健康、挽不回的信任。只要还在局里，第 2 层的复利会完成剩下的事。'],
+  o:['Rule No. 1: Never lose money. Rule No. 2: Never forget rule No. 1.','第一条：永远不要亏钱。第二条：永远不要忘记第一条。','Warren Buffett'],
+  o2:['昔之善战者，先为不可胜，以待敌之可胜。','古代善于作战的人，先让自己立于不败，再等待敌人可以被战胜的时机。','《孙子兵法·形篇》'],
+  d:['Write the one mistake that could knock you out in the next 2 years. Write one rule to avoid it.','写下未来两年里可能让你“出局”的一个错误，再写一条避免它的规则。']}
+ ]}
+];
+// Version history: fact vs interpretation
+const VH=[
+ ['1849–1850s','California gold rush','加州淘金热','Gold seekers rushed west; Levi Strauss opened a dry-goods business in San Francisco in 1853.','大批淘金者涌向西部；李维·施特劳斯 1853 年在旧金山开了干货批发生意。','Many reliable winners sold supplies to the miners, not gold.','很多稳定的赢家是卖“铲子”的，而不是挖金子的。'],
+ ['1986–1991','Japan bubble and bust','日本泡沫与破裂','The Nikkei peaked at 38,915 on 29 Dec 1989; land and stock prices then fell for over a decade. Graduates from about 1993 to 2005 faced the “employment ice age”.','日经指数 1989 年 12 月 29 日见顶 38,915 点，此后地价股价下跌十多年。约 1993–2005 年毕业的人遭遇“就业冰河期”。','Banks and lifetime-job firms were the old gods; people with portable skills and foreign-firm or IT jobs did better.','银行和终身雇佣大企业是旧版本之神；拥有可迁移技能、进外企或 IT 的人更好。'],
+ ['2001–2012','China joins the WTO','中国加入世贸','China joined the WTO on 11 Dec 2001; exports and foreign investment grew fast.','中国 2001 年 12 月 11 日加入世贸组织，出口和外资快速增长。','Foreign firms, the Big Four, trade and property were the gods of that version.','外企、四大、外贸、房地产是那个版本的神。'],
+ ['2010–2021','Mobile internet','移动互联网','Smartphones spread; platform companies grew into giants.','智能手机普及，平台公司成长为巨头。','Internet big tech was the version\'s god; the version cooled from 2021.','互联网大厂是版本之神；2021 年后版本降温。'],
+ ['2022–now','Going overseas, new energy, AI','出海、新能源、AI','Chinese firms build plants abroad; AI chip demand surges (Nvidia, chip makers).','中国企业到海外建厂；AI 芯片需求暴涨（英伟达等）。','Finance people who know overseas plants, data and AI tools stand next to the new flow. That is your current position.','懂海外工厂、懂数据、会用 AI 工具的财务人，正站在新流向旁边。这就是你现在的位置。']
+];
+const BK=[["Poor Charlie's Almanack", "穷查理宝典", "Charlie Munger", "A2"], ["Guns, Germs, and Steel", "枪炮、病菌与钢铁", "Jared Diamond", "V2"], ["The Great Gatsby", "了不起的盖茨比", "F. Scott Fitzgerald", "V1"], ["Berkshire Hathaway Shareholder Letters", "巴菲特致股东的信", "Warren Buffett", "G1"], ["Thinking, Fast and Slow", "思考，快与慢", "Daniel Kahneman", "A1"], ["The Most Important Thing", "投资最重要的事", "Howard Marks", "M4"], ["Sapiens", "人类简史", "Yuval Noah Harari", "A2"], ["The Black Swan", "黑天鹅", "Nassim Nicholas Taleb", "A3"], ["Antifragile", "反脆弱", "Nassim Nicholas Taleb", "M2"], ["Big Money Thinks Small", "大钱细思", "Joel Tillinghast", "M4"], ["The Almanack of Naval Ravikant", "纳瓦尔宝典", "Eric Jorgenson", "G3"], ["The Psychology of Money", "金钱心理学", "Morgan Housel", "G1"], ["Atomic Habits", "掌控习惯（原子习惯）", "James Clear", "E2"], ["So Good They Can't Ignore You", "优秀到不能被忽视", "Cal Newport", "G2"], ["Deep Work", "深度工作", "Cal Newport", "G2"], ["Range", "成长的边界", "David Epstein", "G2"], ["The Intelligent Investor", "聪明的投资者", "Benjamin Graham", "M4"], ["The Richest Man in Babylon", "巴比伦最富有的人", "George S. Clason", "G1"], ["Walden", "瓦尔登湖", "Henry David Thoreau", "M1"], ["The 7 Habits of Highly Effective People", "高效能人士的七个习惯", "Stephen R. Covey", "E1"], ["Getting Things Done", "搞定", "David Allen", "E2"], ["High Output Management", "格鲁夫给经理人的第一课", "Andrew Grove", "E3"], ["The Effective Executive", "卓有成效的管理者", "Peter F. Drucker", "E3"], ["The Lean Startup", "精益创业", "Eric Ries", "E4"], ["Essentialism", "精要主义", "Greg McKeown", "E1"], ["The 80/20 Principle", "80/20 法则", "Richard Koch", "E1"], ["Principles", "原则", "Ray Dalio", "E4"], ["Zero to One", "从 0 到 1", "Peter Thiel", "A4"], ["How to Win Friends and Influence People", "人性的弱点", "Dale Carnegie", "T2"], ["Influence", "影响力", "Robert Cialdini", "T2"], ["Never Split the Difference", "掌控谈话", "Chris Voss", "T3"], ["Getting to Yes", "谈判力", "Roger Fisher and William Ury", "T3"], ["Crucial Conversations", "关键对话", "Patterson, Grenny, McMillan and Switzler", "T3"], ["Give and Take", "给予", "Adam Grant", "T4"], ["The Five Dysfunctions of a Team", "团队协作的五大障碍", "Patrick Lencioni", "T4"], ["Meditations", "沉思录", "Marcus Aurelius", "M1"], ["Enchiridion", "手册（爱比克泰德）", "Epictetus", "M1"], ["Man's Search for Meaning", "活出生命的意义", "Viktor Frankl", "M2"], ["Mindset", "终身成长", "Carol S. Dweck", "M2"], ["The Snowball", "滚雪球", "Alice Schroeder", "G1"], ["The Courage to Be Disliked", "被讨厌的勇气", "Ichiro Kishimi and Fumitake Koga", "M1"], ["On the Shortness of Life", "论生命之短暂", "Seneca", "M3"], ["Why We Sleep", "我们为什么要睡觉", "Matthew Walker", "M3"], ["Thinking in Bets", "对赌", "Annie Duke", "A3"], ["Siddhartha", "悉达多", "Hermann Hesse", "M2"], ["Dare to Lead", "无所畏惧", "Brené Brown", "T4"], ["Radical Candor", "绝对坦率", "Kim Scott", "T3"], ["The Culture Code", "极度成功", "Daniel Coyle", "T4"], ["Leaders Eat Last", "领导者最后吃", "Simon Sinek", "T4"], ["Start with Why", "从“为什么”开始", "Simon Sinek", "T2"], ["Emotional Intelligence", "情商", "Daniel Goleman", "T1"], ["Nonviolent Communication", "非暴力沟通", "Marshall B. Rosenberg", "T1"], ["Difficult Conversations", "高难度谈话", "Stone, Patton and Heen", "T3"], ["Thanks for the Feedback", "谢谢你的反馈", "Douglas Stone and Sheila Heen", "T3"], ["Pre-Suasion", "先发影响力", "Robert Cialdini", "T2"], ["Made to Stick", "让创意更有黏性", "Chip Heath and Dan Heath", "T2"], ["The Pyramid Principle", "金字塔原理", "Barbara Minto", "T2"], ["Never Eat Alone", "别独自用餐", "Keith Ferrazzi", "T4"], ["The Charisma Myth", "魅力的神话", "Olivia Fox Cabane", "T1"], ["Extreme Ownership", "极限控制", "Jocko Willink and Leif Babin", "T4"], ["Turn the Ship Around!", "授权", "L. David Marquet", "T4"], ["The Trusted Advisor", "值得信赖的顾问", "David Maister, Charles Green and Robert Galford", "T4"], ["Drive", "驱动力", "Daniel H. Pink", "A2"], ["To Sell Is Human", "全新销售", "Daniel H. Pink", "T2"], ["The Art of Gathering", "聚会的艺术", "Priya Parker", "T1"], ["Humble Inquiry", "谦逊的问讯", "Edgar H. Schein", "T1"], ["Quiet", "安静：内向性格的竞争力", "Susan Cain", "T1"], ["The Speed of Trust", "信任的速度", "Stephen M. R. Covey", "T4"], ["Multipliers", "成为乘法领导者", "Liz Wiseman", "T4"], ["Team of Teams", "赋能", "Stanley McChrystal", "T4"], ["Power: Why Some People Have It", "权力：为什么只为某些人所拥有", "Jeffrey Pfeffer", "A2"], ["The Coaching Habit", "关键7问", "Michael Bungay Stanier", "T1"], ["Supercommunicators", "超级沟通者", "Charles Duhigg", "T2"], ["Getting Past No", "无法说不", "William Ury", "T3"], ["Influence Without Authority", "没有职权的影响力", "Allan R. Cohen and David L. Bradford", "T3"], ["The Art of War", "孙子兵法", "Sun Tzu", "A4"], ["The Prince", "君主论", "Niccolò Machiavelli", "A2"], ["The Wealth of Nations", "国富论", "Adam Smith", "A2"], ["Capital in the Twenty-First Century", "21世纪资本论", "Thomas Piketty", "V1"], ["Why Nations Fail", "国家为什么会失败", "Daron Acemoglu and James A. Robinson", "V2"], ["The Lessons of History", "历史的教训", "Will and Ariel Durant", "V1"], ["Collapse", "崩溃", "Jared Diamond", "V1"], ["The Rise and Fall of the Great Powers", "大国的兴衰", "Paul Kennedy", "V1"], ["Principles for Dealing with the Changing World Order", "原则：应对变化中的世界秩序", "Ray Dalio", "V1"], ["This Time Is Different", "这次不一样", "Carmen Reinhart and Kenneth Rogoff", "V1"], ["Manias, Panics, and Crashes", "疯狂、惊恐和崩溃", "Charles P. Kindleberger", "V1"], ["A Random Walk Down Wall Street", "漫步华尔街", "Burton G. Malkiel", "A3"], ["Freakonomics", "魔鬼经济学", "Steven D. Levitt and Stephen J. Dubner", "A2"], ["Nudge", "助推", "Richard H. Thaler and Cass R. Sunstein", "A2"], ["Misbehaving", "“错误”的行为", "Richard H. Thaler", "A2"], ["Predictably Irrational", "怪诞行为学", "Dan Ariely", "A2"], ["Superforecasting", "超预测", "Philip E. Tetlock and Dan Gardner", "A3"], ["The Signal and the Noise", "信号与噪声", "Nate Silver", "A3"], ["Fooled by Randomness", "随机漫步的傻瓜", "Nassim Nicholas Taleb", "A3"], ["Skin in the Game", "非对称风险", "Nassim Nicholas Taleb", "A2"], ["The Evolution of Cooperation", "合作的进化", "Robert Axelrod", "T4"], ["Factfulness", "事实", "Hans Rosling", "A1"], ["The Innovator's Dilemma", "创新者的窘境", "Clayton Christensen", "V3"], ["Competitive Strategy", "竞争战略", "Michael E. Porter", "A4"], ["Good Strategy Bad Strategy", "好战略，坏战略", "Richard Rumelt", "A4"], ["The Structure of Scientific Revolutions", "科学革命的结构", "Thomas S. Kuhn", "V3"], ["Thinking in Systems", "系统之美", "Donella H. Meadows", "A3"], ["Nineteen Eighty-Four", "一九八四", "George Orwell", "A1"], ["Animal Farm", "动物农场", "George Orwell", "A2"], ["Brave New World", "美丽新世界", "Aldous Huxley", "A1"], ["The Three-Body Problem", "三体", "Liu Cixin", "V3"], ["1587, A Year of No Significance", "万历十五年", "Ray Huang", "V3"], ["From the Soil", "乡土中国", "Fei Xiaotong", "A1"], ["Records of the Grand Historian", "史记", "Sima Qian", "V1"], ["Zizhi Tongjian", "资治通鉴", "Sima Guang", "V1"], ["Dream of the Red Chamber", "红楼梦", "Cao Xueqin", "A2"], ["The Fifth Discipline", "第五项修炼", "Peter M. Senge", "A3"], ["Poor Economics", "贫穷的本质", "Abhijit V. Banerjee and Esther Duflo", "A1"], ["The Art of Thinking Clearly", "清醒思考的艺术", "Rolf Dobelli", "A1"], ["Seeking Wisdom", "穷查理的智慧（Seeking Wisdom）", "Peter Bevelin", "A3"], ["Bad Blood", "坏血", "John Carreyrou", "A1"], ["Liar's Poker", "说谎者的扑克牌", "Michael Lewis", "A2"], ["The Big Short", "大空头", "Michael Lewis", "V1"], ["Moneyball", "点球成金", "Michael Lewis", "A4"], ["Financial Shenanigans", "财务诡计", "Howard M. Schilit", "A1"], ["The Smartest Guys in the Room", "房间里最聪明的人", "Bethany McLean and Peter Elkind", "A2"], ["When Genius Failed", "赌金者", "Roger Lowenstein", "M4"], ["Same as Ever", "不变", "Morgan Housel", "V1"], ["The Fourth Turning", "第四次转折", "William Strauss & Neil Howe", "V1"], ["Big Debt Crises", "债务危机", "Ray Dalio", "V1"], ["The Great Crash 1929", "1929年大崩盘", "John Kenneth Galbraith", "V1"], ["Lords of Finance", "金融之王", "Liaquat Ahamed", "V1"], ["The Holy Grail of Macroeconomics", "大衰退：宏观经济学的圣杯", "Richard Koo", "V1"], ["Extraordinary Popular Delusions and the Madness of Crowds", "大癫狂", "Charles Mackay", "V1"], ["Devil Take the Hindmost", "金融投机史", "Edward Chancellor", "V1"], ["Mastering the Market Cycle", "周期", "Howard Marks", "V1"], ["Decisive Moments in History", "人类群星闪耀时", "Stefan Zweig", "V1"], ["Those Were the Days of the Ming Dynasty", "明朝那些事儿", "当年明月", "V1"], ["Japan as Number One", "日本第一", "Ezra Vogel", "V1"], ["Technological Revolutions and Financial Capital", "技术革命与金融资本", "Carlota Perez", "V2"], ["The Box", "集装箱改变世界", "Marc Levinson", "V2"], ["Chip War", "芯片战争", "Chris Miller", "V2"], ["The Rise and Fall of American Growth", "美国增长的起落", "Robert J. Gordon", "V2"], ["Crossing the Chasm", "跨越鸿沟", "Geoffrey Moore", "V2"], ["The Everything Store", "一网打尽", "Brad Stone", "V2"], ["Elon Musk", "埃隆·马斯克传", "Walter Isaacson", "V2"], ["The Thinking Machine", "黄仁勋：英伟达之芯", "Stephen Witt", "V2"], ["Genius Makers", "深度学习革命", "Cade Metz", "V2"], ["The Master Switch", "总开关", "Tim Wu", "V2"], ["Inside the System", "置身事内", "兰小欢", "V2"], ["Turbulent Thirty Years", "激荡三十年", "吴晓波", "V2"], ["On Top of Tides", "浪潮之巅", "吴军", "V2"], ["The Sovereign Individual", "主权个人", "James Dale Davidson & William Rees-Mogg", "V2"], ["Only the Paranoid Survive", "只有偏执狂才能生存", "Andrew Grove", "V3"], ["The Second Curve", "第二曲线", "Charles Handy", "V3"], ["Who Moved My Cheese?", "谁动了我的奶酪", "Spencer Johnson", "V3"], ["The Age of Unreason", "非理性的时代", "Charles Handy", "V3"], ["The Scout Mindset", "侦察兵思维", "Julia Galef", "A1"], ["How to Lie with Statistics", "统计数字会撒谎", "Darrell Huff", "A1"], ["The Demon-Haunted World", "魔鬼出没的世界", "Carl Sagan", "A1"], ["Surely You're Joking, Mr. Feynman!", "别闹了，费曼先生", "Richard Feynman", "A1"], ["The Selfish Gene", "自私的基因", "Richard Dawkins", "A2"], ["The Elephant in the Brain", "脑中的大象", "Kevin Simler & Robin Hanson", "A2"], ["The Crowd", "乌合之众", "Gustave Le Bon", "A2"], ["The 48 Laws of Power", "权力的48条法则", "Robert Greene", "A2"], ["Algorithms to Live By", "算法之美", "Brian Christian & Tom Griffiths", "A3"], ["How to Measure Anything", "数据化决策", "Douglas Hubbard", "A3"], ["The Drunkard's Walk", "醉汉的脚步", "Leonard Mlodinow", "A3"], ["Poor Charlie's talk: Psychology of Human Misjudgment", "人类误判心理学（芒格演讲）", "Charlie Munger", "A3"], ["Blue Ocean Strategy", "蓝海战略", "W. Chan Kim & Renée Mauborgne", "A4"], ["7 Powers", "7种力量", "Hamilton Helmer", "A4"], ["Playing to Win", "宝洁制胜战略", "A.G. Lafley & Roger Martin", "A4"], ["The Outsiders", "商界局外人", "William Thorndike", "A4"], ["The Millionaire Next Door", "邻家的百万富翁", "Thomas Stanley & William Danko", "G1"], ["Rich Dad Poor Dad", "富爸爸穷爸爸", "Robert Kiyosaki", "G1"], ["Your Money or Your Life", "要钱还是要命", "Vicki Robin & Joe Dominguez", "G1"], ["Die With Zero", "别把你的钱留到死", "Bill Perkins", "G1"], ["The Little Book of Common Sense Investing", "共同基金常识", "John Bogle", "G1"], ["One Up on Wall Street", "彼得·林奇的成功投资", "Peter Lynch", "G1"], ["Common Stocks and Uncommon Profits", "怎样选择成长股", "Philip Fisher", "G1"], ["Peak", "刻意练习", "Anders Ericsson & Robert Pool", "G2"], ["Ultralearning", "超级学习者", "Scott Young", "G2"], ["Make It Stick", "认知天性", "Peter Brown et al.", "G2"], ["How to Read a Book", "如何阅读一本书", "Mortimer Adler", "G2"], ["The Talent Code", "一万小时天才理论", "Daniel Coyle", "G2"], ["A Mind for Numbers", "学习之道", "Barbara Oakley", "G2"], ["Mastery", "精通", "Robert Greene", "G2"], ["Xunzi", "荀子", "荀况", "G2"], ["Show Your Work!", "秀出你的作品", "Austin Kleon", "G3"], ["The Start-up of You", "至关重要的关系", "Reid Hoffman & Ben Casnocha", "G3"], ["Designing Your Life", "斯坦福大学人生设计课", "Bill Burnett & Dave Evans", "G3"], ["The 4-Hour Workweek", "每周工作4小时", "Tim Ferriss", "G3"], ["Company of One", "一人企业", "Paul Jarvis", "G3"], ["On Writing", "写作这回事", "Stephen King", "G3"], ["Bird by Bird", "关于写作：一只鸟接着一只鸟", "Anne Lamott", "G3"], ["The Pragmatic Programmer", "程序员修炼之道", "Andrew Hunt & David Thomas", "G3"], ["The ONE Thing", "最重要的事，只有一件", "Gary Keller & Jay Papasan", "E1"], ["Measure What Matters", "这就是OKR", "John Doerr", "E1"], ["The Goal", "目标", "Eliyahu Goldratt", "E1"], ["Four Thousand Weeks", "四千周", "Oliver Burkeman", "E1"], ["The Power of Habit", "习惯的力量", "Charles Duhigg", "E2"], ["The Checklist Manifesto", "清单革命", "Atul Gawande", "E2"], ["Tiny Habits", "福格行为模型", "BJ Fogg", "E2"], ["Make Time", "用好你的时间", "Jake Knapp & John Zeratsky", "E2"], ["The Toyota Way", "丰田模式", "Jeffrey Liker", "E3"], ["Working Backwards", "逆向工作法", "Colin Bryar & Bill Carr", "E3"], ["The Mythical Man-Month", "人月神话", "Fred Brooks", "E3"], ["The Hard Thing About Hard Things", "创业维艰", "Ben Horowitz", "E3"], ["Shoe Dog", "鞋狗", "Phil Knight", "E3"], ["Amoeba Management", "阿米巴经营", "稻盛和夫", "E3"], ["Financial Intelligence", "财务智慧", "Karen Berman & Joe Knight", "E3"], ["Storytelling with Data", "用数据讲故事", "Cole Nussbaumer Knaflic", "T2"], ["Instructions for Practical Living", "传习录", "王阳明", "E4"], ["Rework", "重来", "Jason Fried & DHH", "E4"], ["A Way of Life", "活法", "稻盛和夫", "E4"], ["On Practice", "实践论", "毛泽东", "E4"], ["The Analects", "论语", "孔子及弟子", "T1"], ["How to Talk So Kids Will Listen", "如何说孩子才会听", "Adele Faber & Elaine Mazlish", "T1"], ["Talk Like TED", "像TED一样演讲", "Carmine Gallo", "T2"], ["Say It with Charts", "用图表说话", "Gene Zelazny", "T2"], ["Bargaining for Advantage", "沃顿商学院最受欢迎的谈判课", "G. Richard Shell", "T3"], ["Family Letters of Zeng Guofan", "曾国藩家书", "曾国藩", "T4"], ["Who Says Elephants Can't Dance?", "谁说大象不能跳舞", "Louis Gerstner", "T4"], ["Letters from a Stoic", "道德书简", "Seneca", "M1"], ["The Obstacle Is the Way", "障碍即道路", "Ryan Holiday", "M1"], ["Tao Te Ching", "道德经", "老子", "M1"], ["Zhuangzi", "庄子", "庄周", "M1"], ["Grit", "坚毅", "Angela Duckworth", "M2"], ["Option B", "另一种选择", "Sheryl Sandberg & Adam Grant", "M2"], ["When Breath Becomes Air", "当呼吸化为空气", "Paul Kalanithi", "M2"], ["The Old Man and the Sea", "老人与海", "Ernest Hemingway", "M2"], ["To Live", "活着", "余华", "M2"], ["The Gay Genius", "苏东坡传", "林语堂", "M2"], ["The Myth of Sisyphus", "西西弗神话", "Albert Camus", "M2"], ["Ordinary World", "平凡的世界", "路遥", "M2"], ["Mencius", "孟子", "孟轲", "M2"], ["Spark", "运动改造大脑", "John Ratey", "M3"], ["The Power of Full Engagement", "精力管理", "Jim Loehr & Tony Schwartz", "M3"], ["Burnout", "情绪耗竭", "Emily & Amelia Nagoski", "M3"], ["Rest", "用心休息", "Alex Soojung-Kim Pang", "M3"], ["Against the Gods", "与天为敌", "Peter Bernstein", "M4"], ["The Dhandho Investor", "憨夺型投资者", "Mohnish Pabrai", "M4"], ["Margin of Safety", "安全边际", "Seth Klarman", "M4"]];
+
+const PID={};SYS.forEach(L=>L.P.forEach(p=>PID[p.id]=[L,p]));
+const bookPid={};BK.forEach(b=>bookPid[b[0]]=b[3]);
+let curL=localStorage.getItem('idea-gym-layer')||'V';
+function quoteHTML(o){return '<blockquote class="quote"><span class="o">'+esc(o[0])+'</span><span class="t">'+esc(o[1])+'</span><cite>'+esc(o[2])+'</cite></blockquote>'}
+function renderSys(){
+  $('bkcount').innerHTML=bl(BK.length+' books · 22 principles','共 '+BK.length+' 本书 · 22 条原理');
+  $('formula').innerHTML='<p style="margin:0"><span class="en">How it fits: <b>Version</b> tells you where to play. <b>Awareness</b> sees the map, <b>Growth</b> farms, <b>Execution</b> converts, <b>Teamwork</b> multiplies. <b>Mindset</b> keeps you in the game long enough for all of it to compound. Each layer feeds the next; what you learn by doing flows back into awareness.</span><span class="zh">怎么连起来：<b>版本</b>决定在哪打；<b>意识</b>看清地图，<b>发育</b>攒资源，<b>操作</b>把资源变成结果，<b>配合</b>把结果放大；<b>心态</b>让你在局里待得足够久，让这一切复利。每一层喂给下一层，做中学到的东西再回流到意识。</span></p>';
+  $('ladder').innerHTML=SYS.map(L=>'<button data-k="'+L.k+'" style="--c:'+L.c+'" aria-pressed="'+(L.k===curL)+'">'+L.no+' · '+bl(L.n[0],L.n[1])+'</button>').join('');
+  const L=SYS.find(x=>x.k===curL)||SYS[0];
+  const lay=$('layer');lay.style.setProperty('--c',L.c);
+  let vt='';
+  if(L.k==='V'){vt='<div class="vtw"><table class="vt"><thead><tr><th>'+bl('When','时间')+'</th><th>'+bl('Version','版本')+'</th><th>'+bl('Fact','事实')+'</th><th>'+bl('Reading (interpretation)','解读')+'</th></tr></thead><tbody>'+VH.map(r=>'<tr><td>'+r[0]+'</td><td>'+bl(r[1],r[2])+'</td><td>'+bl(r[3],r[4])+'</td><td>'+bl(r[5],r[6])+'</td></tr>').join('')+'</tbody></table></div>'}
+  const n=L.P.length;
+  lay.innerHTML='<h2>'+L.no+' · '+bl(L.n[0],L.n[1])+'</h2><p style="margin:0">'+bl(L.role[0],L.role[1])+'</p><div class="q">'+bl('Core question: '+L.qs[0],'核心问题：'+L.qs[1])+'</div>'+vt+
+  '<div class="steps">'+L.P.map((p,i)=>{const bks=BK.filter(b=>b[3]===p.id);
+    const lv=i===0?bl('base','入门'):i===n-1?bl('top','高手'):bl('step '+(i+1),'进阶');
+    return '<div class="step" id="p-'+p.id+'"><h3><span class="no">'+p.id+' · '+lv+'</span>'+bl(p.n[0],p.n[1])+'</h3>'+
+    '<p>'+bl(p.why[0],p.why[1])+'</p>'+
+    '<div><div class="small" style="margin:0 0 6px;font-weight:700">'+bl('Original text','原文')+'</div>'+quoteHTML(p.o)+(p.o2?quoteHTML(p.o2):'')+'</div>'+
+    '<div class="box"><h3>'+bl('Drill, 15 minutes','练习（15 分钟）')+'</h3><p>'+bl(p.d[0],p.d[1])+'</p></div>'+
+    '<details><summary>'+bl(bks.length+' books behind this principle','支撑这条原理的 '+bks.length+' 本书')+'</summary><div class="bks">'+bks.map(b=>'<span><span class="en">'+esc(b[0])+'</span><span class="zh">《'+esc(b[1])+'》</span> · '+esc(b[2])+'</span>').join('')+'</div></details></div>'}).join('')+'</div>';
+  $('ladder').querySelectorAll('button').forEach(b=>b.onclick=()=>{curL=b.dataset.k;localStorage.setItem('idea-gym-layer',curL);renderSys()});
+}
+function gotoP(pid){if(!PID[pid])return;curL=PID[pid][0].k;localStorage.setItem('idea-gym-layer',curL);renderSys();const el=$('p-'+pid);if(el){el.querySelector('details').open=true;el.scrollIntoView({behavior:'smooth',block:'start'})}}
+document.addEventListener('click',e=>{const t=e.target.closest('.sysl');if(t)gotoP(t.dataset.p)});
+renderSys();
 renderChips();renderAll();
 }
 </script>
