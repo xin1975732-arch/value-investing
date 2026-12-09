@@ -1,69 +1,452 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>价值投资精读｜首页</title>
-    <style>
-        *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",sans-serif;}
-        body{background:linear-gradient(120deg,#fff5ee,#ffe8dc);min-height:100vh;color:#5c3c2e;}
-        nav{background:linear-gradient(90deg,#ffb997,#ffaa85);padding:24px;text-align:center;box-shadow:0 2px 10px #ffd8c8;}
-        nav a{color:#fff;font-weight:bold;text-decoration:none;font-size:17px;margin:0 12px;padding:9px 16px;border-radius:30px;transition:0.3s;}
-        nav a:hover{background:rgba(255,255,255,0.35);transform:scale(1.05);}
-        .container{max-width:980px;margin:70px auto;padding:0 25px;}
-        .card{background:#fffdfb;border-radius:18px;padding:35px;margin:25px 0;box-shadow:0 4px 15px #ffe2d2;}
-        h1{color:#e87c57;font-size:38px;margin-bottom:20px;}
-        h2{color:#d46b47;font-size:24px;margin:15px 0;}
-        p{font-size:17px;line-height:1.9;color:#7a5a4a;margin:12px 0;}
-        .btn{display:inline-block;background:linear-gradient(90deg,#ffb997,#ff9f7b);color:#fff;font-weight:bold;padding:12px 28px;border-radius:30px;text-decoration:none;margin:8px 5px;transition:0.3s;box-shadow:0 3px 8px #ffd0bc;}
-        .btn:hover{transform:translateY(-3px);box-shadow:0 6px 15px #ffc2a8;}
-        .key{color:#e87c57;font-weight:bold;text-decoration:underline;}
-        /* 书籍列表样式 */
-        .book-item{display:block;width:100%;padding:14px 18px;margin:10px 0;background:#fff8f4;border-radius:12px;text-decoration:none;color:#7a5a4a;font-size:16px;transition:0.3s;border-left:4px solid #ffb997;}
-        .book-item:hover{background:#ffeade;transform:translateX(5px);color:#e87c57;}
-        .book-list{margin-top:15px;}
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Gym</title>
+<meta name="claude:search" content="A dreamy pastel space-sky daily learning page with stars, planets and a starship over frosted glass cards, in Chinese and English that serves one core idea a day from classic books on thinking, money, habits, people and life. Each card gives the overlooked insight, a question to think about and a small action, sorted into five abilities on a weekly plan (Monday awareness to Sunday review) with XP meters, a streak grid and a searchable library, plus a section of recent sourced remarks from tech, AI and business leaders. Like a game-style flashcard deck or a daily wisdom calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE gentle and dreamy, like a private sky garden: calm, rewarding, easy to read
+   IDEA an observatory journal under a pastel sky: one card a day, five abilities like constellations
+   PICTURE a sky band with moon, ringed planet, stars and a rocket over frosted glass cards
+   COLOUR sky blue to pale blue gradient with lavender and peach haze, navy ink, teal accent, gold sparkles; night: deep starry navy
+   TYPE Quicksand 700 display + Nunito text
+   LAYOUT sky band on top; laptop: today card 62% left, ability sheet right; phone: title, card, stats, voices, deck */
+:root{color-scheme:light dark;--ink:light-dark(#1d3557,#e8f1ff);--soft:light-dark(#5a7896,#a9c0da);--line:light-dark(rgba(120,170,210,.28),rgba(140,180,230,.22));--glass:light-dark(rgba(255,255,255,.72),rgba(18,34,64,.72));--glass2:light-dark(rgba(255,255,255,.6),rgba(28,48,84,.65));--edge:light-dark(rgba(255,255,255,.95),rgba(160,200,255,.18));--teal:#3f8fb5;--gold:#e9c27d;--A:#8fd0f2;--G:#93e0d2;--E:#c4b9f0;--T:#5fb0d4;--M:#f5d2b0;--sky:light-dark(linear-gradient(180deg,#a9d2f7 0%,#cfe5fc 30%,#e8f3ff 65%,#f3f8ff 100%),linear-gradient(180deg,#0b1631 0%,#12254a 45%,#172d55 100%))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--sky);background-color:light-dark(#eaf4ff,#0f1f40);background-attachment:fixed;color:var(--ink);font:16px/1.6 Nunito,'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif;overflow-x:clip;position:relative}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(40% 30% at 20% 22%,light-dark(rgba(205,190,245,.55),rgba(120,100,200,.25)),transparent 70%),radial-gradient(35% 25% at 85% 45%,light-dark(rgba(250,214,222,.45),rgba(160,110,170,.18)),transparent 70%),radial-gradient(45% 30% at 50% 85%,light-dark(rgba(180,225,250,.5),rgba(60,120,190,.2)),transparent 70%);z-index:-1}
+h1,h2,h3{font-family:Quicksand,Nunito,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0;font-weight:700}
+.sky{height:clamp(170px,24vw,270px);position:relative;overflow:hidden}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;margin-top:-30px;position:relative}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+.top h1{font-size:clamp(34px,5vw,48px)}
+.top p{margin:6px 0 0;color:var(--soft);max-width:56ch}
+.lvl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.glass,.pill,.card,.sheet,.mini,.voice,.empty{background:var(--glass);border:1.5px solid var(--edge);box-shadow:0 10px 30px light-dark(rgba(70,120,170,.13),rgba(0,0,0,.35));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pill{font:700 14px Quicksand,sans-serif;padding:8px 16px;border-radius:999px;white-space:nowrap;color:var(--ink)}
+.pill b{font-size:18px;color:var(--teal)}
+.hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px}
+.card{position:relative;border-radius:28px;padding:clamp(22px,3vw,36px);overflow:hidden;min-height:460px;display:flex;flex-direction:column;gap:14px;border-top:6px solid var(--c,var(--T))}
+.card svg.sig{position:absolute;right:-30px;top:-30px;width:230px;height:230px;opacity:.35;pointer-events:none}
+.card>*{position:relative}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font:700 13px Quicksand,sans-serif;background:var(--teal);color:#fff;border-radius:999px;padding:5px 12px}
+.tag.l{background:var(--c);color:#1d3557}
+.card h2{font-size:clamp(30px,4.2vw,48px);max-width:16ch;text-wrap:balance}
+.card .book{font-weight:600;color:var(--soft)}
+.box{background:var(--glass2);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.box h3{font-size:15px;margin-bottom:4px;color:var(--teal)}
+.box p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+button{font:700 16px Quicksand,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:0;cursor:pointer;background:linear-gradient(180deg,#62b6d8,#3a86ad);color:#fff;box-shadow:0 6px 16px rgba(58,134,173,.3);transition:transform .12s}
+button:hover{transform:translateY(-2px)}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.mini:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.ghost{background:var(--glass2);color:var(--teal);border:1.5px solid var(--line);box-shadow:none}
+button.done{background:linear-gradient(180deg,#f1d79f,#e2b866);color:#1d3557}
+textarea{width:100%;min-height:74px;font:16px/1.45 Nunito,sans-serif;border-radius:14px;border:1.5px solid var(--line);padding:10px 12px;background:var(--glass);color:var(--ink);resize:vertical}
+.side{display:flex;flex-direction:column;gap:16px}
+.sheet{border-radius:24px;padding:20px}
+.sheet h3{font-size:20px;margin-bottom:12px}
+.stat{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:9px 0;font-weight:600;font-size:15px}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.stat span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft)}
+.grid28{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px}
+.grid28 i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.grid28 i.on{background:radial-gradient(circle at 35% 35%,#fff,var(--gold) 55%)}
+.grid28 i.today{outline:2px solid var(--teal);outline-offset:1px}
+.small{font-size:13px;color:var(--soft);margin:10px 0 0}
+.lib{margin-top:34px}
+.libhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.libhead h2{font-size:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--glass);color:var(--teal);border:1.5px solid var(--edge);box-shadow:none;font-size:15px;min-height:44px}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#62b6d8,#3a86ad);color:#fff}
+input[type=search]{font:16px Nunito,sans-serif;min-height:46px;border-radius:999px;border:1.5px solid var(--edge);padding:0 18px;background:var(--glass);color:var(--ink);width:min(320px,100%)}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.mini{all:unset;box-sizing:border-box;cursor:pointer;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:150px;border-top:6px solid var(--c);transition:transform .12s;background:var(--glass);box-shadow:0 8px 24px light-dark(rgba(70,120,170,.12),rgba(0,0,0,.3));color:var(--ink)}
+.mini:hover{transform:translateY(-3px)}
+.mini b .zh{display:block;font-size:.85em;margin-top:2px}
+html.lang-zh .mini b .zh{font-size:1em}
+.mini b{font:700 18px/1.2 Quicksand,sans-serif}
+.mini small{color:var(--soft);font-size:13px}
+.mini .ck{margin-top:auto;font:700 13px Quicksand,sans-serif;color:var(--soft)}
+.mini.got .ck{color:var(--teal)}
+.voice{border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;border-left:6px solid var(--c)}
+.voice .who{font:700 18px/1.2 Quicksand,sans-serif}
+.voice .when{font-size:13px;color:var(--soft)}
+.voice p{margin:0}
+.voice .take{font-weight:700;color:var(--teal)}
+.voice a{color:var(--teal);font-size:13px;font-weight:700;margin-top:auto}
+.empty{padding:30px;text-align:center;color:var(--soft);border-radius:20px}
+footer{margin-top:34px;color:var(--soft);font-size:13px;text-align:center}
+.conf{position:fixed;top:-20px;width:10px;height:10px;border-radius:50%;z-index:9;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.1}}
+html.lang-en .zh,html.lang-zh .en{display:none}
+.zh{color:var(--soft)}
+html.lang-zh .zh{color:inherit}
+h1 .zh,h2 .zh,h3 .zh{margin-left:.35em;font-size:.6em;font-weight:600}
+html.lang-zh h1 .zh,html.lang-zh h2 .zh,html.lang-zh h3 .zh{margin-left:0;font-size:1em}
+.h1z{font-size:.5em}
+p .zh,.box .zh,.voice .zh{display:block;margin-top:4px}
+html.lang-zh p .zh{margin-top:0}
+.card h2 .zh{display:block;margin:6px 0 0;font-size:.55em;color:var(--teal)}
+html.lang-zh .card h2 .zh{font-size:1em;color:inherit;margin:0}
+.langs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.langs .chip{min-height:36px;padding:0 14px;font-size:14px}
+
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{border-radius:14px;padding:8px 2px;text-align:center;background:var(--glass2);border-top:4px solid var(--c);font-size:12px;line-height:1.3}
+.wd b{display:block;font:700 13px Quicksand,sans-serif}
+.wd .zh,.wd .en{display:block}
+html.lang-en .wd .zh,html.lang-zh .wd .en{display:none}
+.wd.now{outline:2px solid var(--teal);background:var(--glass)}
+@keyframes tw{50%{opacity:.25}}
+.tw{animation:tw 3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.conf{display:none}.tw{animation:none}button,.mini,.bar i{transition:none}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.card{min-height:0}}
+@media(max-width:600px){.card svg.sig{width:150px;height:150px}.stat{grid-template-columns:6.4em minmax(0,1fr) 3em}.wrap{margin-top:-16px}}
+</style>
 </head>
 <body>
-    <nav>
-        <a href="index.html">🏠 首页</a>
-        <a href="note.html">📚 名著精读</a>
-        <a href="menu.html">🔗 全部概念</a>
-        <a href="letter.html">📜 股东信</a>
-        <a href="record.html">📊 交易复盘</a>
-        <a href="resources.html">🌐 推荐资源</a>
-    </nav>
-    <div class="container">
-        <div class="card">
-            <h1>✨ 价值投资精读笔记</h1>
-            <p>基于《穷查理宝典》《滚雪球》《巴菲特致股东的信》三大投资经典整理</p>
-            <h2>核心投资体系</h2>
-            <p>深耕<a class="key" href="circle.html">能力圈</a>、严守<a class="key" href="margin.html">安全边际</a>、活用<a class="key" href="lattice.html">多元思维模型</a></p>
-            <p>敬畏<a class="key" href="compound.html">复利效应</a>、辨别<a class="key" href="mrmarket.html">市场先生</a>、打造企业<a class="key" href="moat.html">经济护城河</a></p>
-            <br/>
-            <a class="btn" href="note.html">开始精读学习 →</a>
-            <a class="btn" href="menu.html">查看全部核心概念</a>
-        </div>
-
-        <!-- 价值投资10本经典书籍 -->
-        <div class="card">
-            <h2>📚 价值投资必读书单（10本）</h2>
-            <p>从基础理论到实战策略，循序渐进搭建完整价值投资知识框架，点击书籍进入精读笔记。</p>
-            <div class="book-list">
-                <a class="book-item" href="book1.html">📕 《聪明的投资者》｜格雷厄姆，价值投资圣经</a>
-                <a class="book-item" href="book2.html">📗 《证券分析》｜格雷厄姆，基本面分析开山之作</a>
-                <a class="book-item" href="book3.html">📘 《穷查理宝典》｜查理·芒格，多元思维模型合集</a>
-                <a class="book-item" href="book4.html">📙 《巴菲特致股东的信》｜巴菲特，投资思想一手原文</a>
-                <a class="book-item" href="book5.html">📓 《价值投资实战手册》｜唐朝，本土化价值投资实践</a>
-                <a class="book-item" href="book6.html">📔 《芒格之道》｜芒格股东会讲话全集</a>
-                <a class="book-item" href="book7.html">📒 《大钱细思》｜乔尔·蒂林哈斯特，长线价值投资选股逻辑</a>
-                <a class="book-item" href="book8.html">📑 《戴维斯王朝》｜戴维斯家族，复利与长期持有故事</a>
-                <a class="book-item" href="book9.html">📖 《祖鲁法则》｜吉姆·斯莱特，小盘成长股投资</a>
-                <a class="book-item" href="book10.html">📜 《战胜华尔街》｜彼得·林奇，平民实战投资选股秘籍</a>
-            </div>
-            <br>
-            <a class="btn" href="note.html">前往名著精读汇总页</a>
-        </div>
+<div class="sky" aria-hidden="true"><svg viewBox="0 0 1200 280" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="pl" cx=".35" cy=".35"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a9d8f0"/></radialGradient><radialGradient id="mn" cx=".4" cy=".4"><stop offset="0" stop-color="#fff6dd"/><stop offset="1" stop-color="#ecd28e"/></radialGradient><radialGradient id="pk" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfc3f2"/></radialGradient><radialGradient id="gx" cx=".5" cy=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#dcd2fa" stop-opacity=".6"/><stop offset="1" stop-color="#bcd9f5" stop-opacity="0"/></radialGradient><linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#9fb3c6"/><stop offset=".45" stop-color="#f4f8fc"/><stop offset="1" stop-color="#8ea3b8"/></linearGradient><linearGradient id="trail" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="420" cy="90" rx="260" ry="60" fill="url(#gx)" transform="rotate(-12 420 90)"/>
+<ellipse cx="420" cy="90" rx="120" ry="22" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" transform="rotate(-12 420 90)"/>
+<circle cx="663" cy="77" r="2" fill="#fff" opacity="0.9"/><circle cx="98" cy="37" r="1" fill="#fff" opacity="0.7"/><circle cx="1193" cy="29" r="1" fill="#fff" opacity="0.5"/><circle cx="176" cy="222" r="2" fill="#fff" opacity="0.5"/><circle cx="492" cy="46" r="2" fill="#fff" opacity="0.5"/><circle cx="1158" cy="63" r="1" fill="#fff" opacity="0.9"/><circle cx="1193" cy="31" r="2" fill="#fff" opacity="0.5"/><circle cx="452" cy="23" r="1" fill="#fff" opacity="0.7"/><circle cx="858" cy="73" r="1" fill="#fff" opacity="0.9"/><circle cx="631" cy="92" r="1" fill="#fff" opacity="0.9"/><circle cx="1169" cy="96" r="1.5" fill="#fff" opacity="0.5"/><circle cx="1121" cy="32" r="1" fill="#fff" opacity="0.9"/><circle cx="421" cy="254" r="2" fill="#fff" opacity="0.7"/><circle cx="953" cy="232" r="1.5" fill="#fff" opacity="0.7"/><circle cx="508" cy="92" r="1" fill="#fff" opacity="0.5"/><circle cx="1176" cy="153" r="2" fill="#fff" opacity="0.7"/><circle cx="919" cy="147" r="1" fill="#fff" opacity="0.5"/><circle cx="1048" cy="214" r="1" fill="#fff" opacity="0.7"/><circle cx="311" cy="250" r="2" fill="#fff" opacity="0.5"/><circle cx="158" cy="160" r="1.5" fill="#fff" opacity="0.9"/><circle cx="717" cy="254" r="2" fill="#fff" opacity="0.5"/><circle cx="191" cy="138" r="2" fill="#fff" opacity="0.9"/><circle cx="133" cy="31" r="1.5" fill="#fff" opacity="0.9"/><circle cx="1183" cy="228" r="1.5" fill="#fff" opacity="0.9"/><circle cx="790" cy="177" r="1" fill="#fff" opacity="0.7"/><circle cx="727" cy="86" r="1" fill="#fff" opacity="0.7"/><circle cx="120" cy="111" r="1.5" fill="#fff" opacity="0.5"/><circle cx="507" cy="203" r="2" fill="#fff" opacity="0.7"/><circle cx="165" cy="85" r="2" fill="#fff" opacity="0.7"/><circle cx="1125" cy="142" r="1" fill="#fff" opacity="0.7"/><circle cx="1126" cy="142" r="2" fill="#fff" opacity="0.7"/><circle cx="779" cy="118" r="1" fill="#fff" opacity="0.5"/><circle cx="360" cy="77" r="1" fill="#fff" opacity="0.9"/><circle cx="477" cy="6" r="2" fill="#fff" opacity="0.9"/><circle cx="373" cy="134" r="1.5" fill="#fff" opacity="0.5"/><circle cx="298" cy="214" r="1.5" fill="#fff" opacity="0.9"/><circle cx="1159" cy="163" r="1" fill="#fff" opacity="0.9"/><circle cx="1055" cy="27" r="2" fill="#fff" opacity="0.9"/><circle cx="1145" cy="200" r="2" fill="#fff" opacity="0.7"/><circle cx="807" cy="53" r="2" fill="#fff" opacity="0.9"/><circle cx="820" cy="31" r="1" fill="#fff" opacity="0.5"/><circle cx="427" cy="225" r="1" fill="#fff" opacity="0.5"/><circle cx="696" cy="26" r="1" fill="#fff" opacity="0.5"/><circle cx="1160" cy="77" r="1" fill="#fff" opacity="0.7"/><circle cx="52" cy="36" r="1" fill="#fff" opacity="0.9"/><circle cx="770" cy="76" r="1.5" fill="#fff" opacity="0.7"/><circle cx="745" cy="242" r="1" fill="#fff" opacity="0.5"/><circle cx="999" cy="238" r="2" fill="#fff" opacity="0.7"/><circle cx="638" cy="43" r="1" fill="#fff" opacity="0.5"/><circle cx="701" cy="135" r="2" fill="#fff" opacity="0.9"/><circle cx="330" cy="264" r="1" fill="#fff" opacity="0.5"/><circle cx="1081" cy="185" r="1" fill="#fff" opacity="0.9"/><circle cx="1112" cy="13" r="1.5" fill="#fff" opacity="0.9"/><circle cx="186" cy="133" r="1.5" fill="#fff" opacity="0.5"/><circle cx="728" cy="114" r="1.5" fill="#fff" opacity="0.9"/><circle cx="456" cy="99" r="1" fill="#fff" opacity="0.7"/><circle cx="464" cy="102" r="2" fill="#fff" opacity="0.7"/><circle cx="59" cy="14" r="1.5" fill="#fff" opacity="0.7"/><circle cx="530" cy="99" r="1.5" fill="#fff" opacity="0.7"/><circle cx="715" cy="186" r="1" fill="#fff" opacity="0.5"/><circle cx="209" cy="116" r="2" fill="#fff" opacity="0.5"/><circle cx="691" cy="104" r="2" fill="#fff" opacity="0.9"/><circle cx="3" cy="245" r="1.5" fill="#fff" opacity="0.9"/><circle cx="173" cy="61" r="2" fill="#fff" opacity="0.9"/><circle cx="408" cy="244" r="1" fill="#fff" opacity="0.7"/><circle cx="680" cy="44" r="2" fill="#fff" opacity="0.7"/><circle cx="822" cy="43" r="1" fill="#fff" opacity="0.5"/><circle cx="260" cy="14" r="1" fill="#fff" opacity="0.9"/><circle cx="953" cy="74" r="2" fill="#fff" opacity="0.9"/><circle cx="717" cy="79" r="1" fill="#fff" opacity="0.5"/>
+<path d="M150 50a38 38 0 1 0 34 58a31 31 0 1 1 -34 -58z" fill="url(#mn)"/>
+<g transform="translate(1010 80)"><ellipse rx="96" ry="21" fill="none" stroke="#e9c27d" stroke-width="5" opacity=".75" transform="rotate(-14)"/><circle r="50" fill="url(#pl)"/><path d="M-94 8a96 21 -14 0 0 188 -42" fill="none" stroke="#e9c27d" stroke-width="5" opacity=".9" transform="rotate(-14)"/></g>
+<circle cx="560" cy="200" r="24" fill="url(#pl)"/><circle cx="280" cy="210" r="13" fill="url(#pk)"/><circle cx="830" cy="190" r="10" fill="#f6dccb"/><circle cx="1150" cy="240" r="16" fill="url(#pk)"/>
+<path d="M600 70 L800 20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/><circle cx="600" cy="70" r="9" fill="#fff"/>
+<g transform="translate(735 175) rotate(32)"><path d="M-14 20 L14 20 L10 130 L-10 130z" fill="url(#trail)" opacity=".7"/><rect x="-13" y="-70" width="26" height="92" rx="4" fill="url(#steel)"/><path d="M-13 -70 Q0 -104 13 -70z" fill="url(#steel)"/><path d="M-13 -58 L-26 -66 L-13 -46z" fill="#b8c8d6"/><path d="M13 -58 L26 -66 L13 -46z" fill="#b8c8d6"/><path d="M-13 6 L-28 22 L-13 22z" fill="#b8c8d6"/><path d="M13 6 L28 22 L13 22z" fill="#b8c8d6"/><path d="M-8 22 L0 46 L8 22z" fill="#ffd38a"/><circle cx="0" cy="-48" r="4" fill="#5aaed0"/></g>
+<g transform="translate(940 200) rotate(-18)"><rect x="-8" y="-6" width="16" height="12" rx="2" fill="#fff"/><rect x="-46" y="-5" width="34" height="10" fill="#7fb6dc"/><rect x="12" y="-5" width="34" height="10" fill="#7fb6dc"/><circle cx="0" cy="-10" r="3" fill="#e9c27d"/></g>
+<g transform="translate(220 110) rotate(-20)"><path d="M0 0 C10 -12 36 -12 50 0 C36 12 10 12 0 0z" fill="#fff"/><circle cx="31" cy="0" r="4" fill="#7cc0e0"/><path d="M5 -5 L-7 -14 L0 0 L-7 14 L5 5z" fill="#cfe3f3"/><path d="M-2 0 L-26 -3 L-26 3z" fill="#e9c27d"/></g>
+<path class="tw" style="animation-delay:0.00s" d="M90 162L92 168L98 170L92 172L90 178L88 172L82 170L88 168z" fill="#fff"/><path class="tw" style="animation-delay:0.41s" d="M250 52L252 58L258 60L252 62L250 68L248 62L242 60L248 58z" fill="#fff"/><path class="tw" style="animation-delay:0.82s" d="M380 22L382 28L388 30L382 32L380 38L378 32L372 30L378 28z" fill="#e9c27d"/><path class="tw" style="animation-delay:1.23s" d="M430 222L432 228L438 230L432 232L430 238L428 232L422 230L428 228z" fill="#fff"/><path class="tw" style="animation-delay:1.64s" d="M610 162L612 168L618 170L612 172L610 178L608 172L602 170L608 168z" fill="#fff"/><path class="tw" style="animation-delay:2.05s" d="M760 222L762 228L768 230L762 232L760 238L758 232L752 230L758 228z" fill="#fff"/><path class="tw" style="animation-delay:2.46s" d="M880 32L882 38L888 40L882 42L880 48L878 42L872 40L878 38z" fill="#e9c27d"/><path class="tw" style="animation-delay:2.87s" d="M950 202L952 208L958 210L952 212L950 218L948 212L942 210L948 208z" fill="#fff"/><path class="tw" style="animation-delay:0.28s" d="M1140 182L1142 188L1148 190L1142 192L1140 198L1138 192L1132 190L1138 188z" fill="#fff"/><path class="tw" style="animation-delay:0.69s" d="M1170 22L1172 28L1178 30L1172 32L1170 38L1168 32L1162 30L1168 28z" fill="#fff"/><path class="tw" style="animation-delay:1.10s" d="M520 12L522 18L528 20L522 22L520 28L518 22L512 20L518 18z" fill="#fff"/><path class="tw" style="animation-delay:1.51s" d="M330 112L332 118L338 120L332 122L330 128L328 122L322 120L328 118z" fill="#e9c27d"/><path class="tw" style="animation-delay:1.92s" d="M700 52L702 58L708 60L702 62L700 68L698 62L692 60L698 58z" fill="#fff"/>
+<path d="M0 265 Q300 230 600 260 T1200 250" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 8" opacity=".7"/>
+</svg></div>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Idea Gym <span class="zh h1z">思想健身房</span></h1>
+      <p><span class="en">One overlooked idea a day from the classics. Read it, answer the question, do the small action, level up.</span><span class="zh">每天一个经典里被大众忽略的理念。读懂它，回答问题，做一个小行动，升级。</span></p><div class="langs" id="langs"><button class="chip" data-l="both">双语</button><button class="chip" data-l="zh">中文</button><button class="chip" data-l="en">English</button></div>
     </div>
+    <div class="lvl" id="lvl"></div>
+  </header>
+
+  <section class="hero">
+    <article class="card" id="card" aria-live="polite"></article>
+    <aside class="side">
+      <div class="sheet">
+        <h3><span class="en">Your five abilities</span><span class="zh">你的五项能力</span></h3>
+        <div id="stats"></div>
+        <p class="small"><span class="en">Each idea you complete adds XP to its ability. Teamwork is the one to push hardest.</span><span class="zh">每完成一个理念，对应能力加经验。最该加强的是“配合”。</span></p>
+      </div>
+      <div class="sheet">
+        <h3><span class="en">This week's plan</span><span class="zh">每周安排</span></h3>
+        <div class="week" id="week"></div>
+      </div>
+      <div class="sheet">
+        <h3><span class="en">Last 28 days</span><span class="zh">最近 28 天</span></h3>
+        <div class="grid28" id="streak"></div>
+        <p class="small" id="streaktxt"></p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="lib">
+    <div class="libhead">
+      <h2><span class="en">Frontier voices</span><span class="zh">前沿发言</span></h2>
+      <span class="small" style="margin:0"><span class="en">Latest from tech, AI and business leaders, checked against news reports. Updated 9 Dec 2026.</span><span class="zh">科技、AI 和商业大佬的最新观点，已对照新闻报道核实。更新于 2026 年 12 月 9 日。</span></span>
+    </div>
+    <div class="deck" id="voices"></div>
+  </section>
+
+  <section class="lib">
+    <div class="libhead">
+      <h2><span class="en">The deck</span><span class="zh">全部卡片</span></h2>
+      <input type="search" id="q" placeholder="Search 搜索理念或书名" aria-label="Search ideas or books">
+    </div>
+    <div class="chips" id="chips" style="margin-bottom:14px"></div>
+    <div class="deck" id="deck"></div>
+  </section>
+
+  <footer>
+    <span class="en">Ideas are short paraphrased summaries of each book's argument, not direct quotes. Progress and notes are saved only in this browser.</span><span class="zh">卡片内容是对各书观点的概括，不是原文引用。进度和笔记只保存在你自己的浏览器里。</span>
+  </footer>
+</div>
+
+<script>
+{
+const AB={A:{n:'Awareness',c:'var(--A)',d:'Read the game'},G:{n:'Growth',c:'var(--G)',d:'Compound your assets'},E:{n:'Execution',c:'var(--E)',d:'Get it done'},T:{n:'Teamwork',c:'var(--T)',d:'Win people over'},M:{n:'Mindset',c:'var(--M)',d:'Stay in the game'}};
+// [ability, book, author, idea, overlooked insight, question, action]
+const D=[
+['A','Poor Charlie\'s Almanack','Charlie Munger','Incentives explain almost everything','People are rarely irrational. They do what they are rewarded for. Before judging someone\'s behaviour, find out how they are paid, promoted and blamed.','Which decision at work this week made sense only once you saw the incentive behind it?','Pick three people you work with. Write one line each: what are they rewarded for?'],
+['A','Poor Charlie\'s Almanack','Charlie Munger','Build a latticework of models','One discipline turns you into a man with a hammer who sees only nails. The edge comes from a few big ideas from many fields used together: psychology, maths, biology, accounting.','Which problem have you been hitting only with your accounting hammer?','Explain one work problem using an idea from outside finance (psychology, physics, history).'],
+['A','Guns, Germs, and Steel','Jared Diamond','Starting conditions compound for centuries','Some societies got ahead because of plants, animals and continental axes, not because their people were smarter. Position and timing often beat talent.','Which city or industry gives you the strongest tailwind for the next ten years?','List two places or sectors where your skills would ride a tailwind instead of a headwind.'],
+['A','The Great Gatsby','F. Scott Fitzgerald','You cannot buy back the past','Gatsby built a fortune to recreate one moment, and money got him into the room but never into the life. Chasing a fixed picture of the past blinds you to the present.','Is any of your plan built around proving something to an old version of your life?','Write your goal without any comparison to people or moments from your past.'],
+['A','Berkshire Hathaway Shareholder Letters','Warren Buffett','Know the edge of your circle','The size of your circle of competence matters less than knowing exactly where its edge is. Most big losses happen just outside it.','Where does your real competence end, and where do you only sound competent?','Draw your circle: three things you truly know, three you only talk about.'],
+['A','Berkshire Hathaway Shareholder Letters','Warren Buffett','Look for the moat','A business is worth owning when something durable protects its profits: brand, cost, switching pain. Careers have moats too.','What would make you hard to replace in five years?','Write the one-sentence moat you want to be known for, then one step toward it.'],
+['A','Thinking, Fast and Slow','Daniel Kahneman','What you see is all there is','The fast mind builds a confident story from whatever facts are in front of it and never asks what is missing. Confidence measures the story\'s coherence, not its truth.','What important fact is missing from the story you tell about your future?','Before your next judgement at work, list two pieces of information you do not have.'],
+['A','The Most Important Thing','Howard Marks','Second-level thinking','First-level thinking says a good company is a good buy. Second-level asks what everyone else already thinks and whether the price already holds it.','Where are you following the crowd\'s first-level view about your career?','Take one popular opinion (e.g. "civil service is safest") and write what the crowd is missing.'],
+['A','Sapiens','Yuval Noah Harari','Money and companies are shared stories','Strangers cooperate at scale because they believe the same fictions: money, nations, limited companies. These stories are powerful precisely because everyone believes them.','Which shared story shapes your choices most: salary, status, hukou, title?','Name one rule you follow only because everyone else does. Keep it or drop it on purpose.'],
+['A','The Black Swan','Nassim Nicholas Taleb','The rare event matters most','A long run without disaster says little about the risk of disaster. Plan for the hit you cannot predict, not the average you can.','What single event would hurt your plan most, and what is your buffer?','Write a one-line plan B for losing your job or your visa tomorrow.'],
+['A','Antifragile','Nassim Nicholas Taleb','Some things grow from stress','Fragile things break under shocks; antifragile things improve. Small, frequent, survivable stresses make you stronger. Avoiding all stress makes you fragile.','Which part of your life is set up to break, and which to grow, under pressure?','Add one small, safe stress this week: a talk, a new tool, a hard question in a meeting.'],
+['A','Big Money Thinks Small','Joel Tillinghast','Most mistakes are avoidable, not unlucky','Big losses usually come from a handful of avoidable errors: emotional decisions, investing outside your knowledge, dishonest managers, fragile balance sheets and fads. Avoiding them beats finding geniuses.','Which of these five traps are you most prone to?','Write a five-line checklist of mistakes to avoid before any big money or career decision.'],
+['G','The Almanack of Naval Ravikant','Eric Jorgenson','Specific knowledge cannot be taught','The knowledge that makes you rich feels like play to you and work to others. It is found by following real curiosity, not by taking the most popular course.','What do people ask you for help with that you would do for free?','Write three things you do faster and with more joy than colleagues.'],
+['G','The Almanack of Naval Ravikant','Eric Jorgenson','Code and media are permissionless leverage','Labour and capital need someone to give them to you. Code and media need no permission and work while you sleep.','What could you build once and have it work for you a thousand times?','Automate one repetitive task or publish one short piece today.'],
+['G','The Almanack of Naval Ravikant','Eric Jorgenson','Long games with long-term people','All returns in life compound: wealth, relationships, knowledge. Compounding needs time and needs you not to keep starting over.','Which game have you restarted too often?','Choose one track you will not abandon for the next two years. Write it down.'],
+['G','The Psychology of Money','Morgan Housel','Savings buy options, not just things','Money saved without a goal is not idle. It buys the freedom to say no, to wait, to leave a bad job. Room for error is a return.','How many months could you live if your income stopped today?','Calculate your runway in months and write the number down.'],
+['G','The Psychology of Money','Morgan Housel','Enough is the hardest number','Moving the goalposts after every gain is the fastest way to feel poor while getting richer. Defining enough is a skill.','What would "enough" look like for you in 2030?','Write your enough number for monthly income and savings.'],
+['G','Atomic Habits','James Clear','Systems beat goals','Winners and losers have the same goals. The difference is the system. A 1% daily gain compounds into something unrecognisable within a year.','Which goal of yours has no daily system behind it?','Shrink one goal to a two-minute daily action and do it now.'],
+['G','Atomic Habits','James Clear','Habits are votes for an identity','Every action is a vote for the person you are becoming. Change who you think you are, and habits follow.','What identity do your actions this month vote for?','Finish this sentence and act on it once today: "I am the kind of person who..."'],
+['G','So Good They Can\'t Ignore You','Cal Newport','Passion follows mastery','Following your passion is poor advice. Passion usually comes after you build rare, valuable skills: career capital that buys autonomy.','Which rare skill are you closest to being genuinely good at?','Spend 15 minutes deliberately practising that one skill, not just using it.'],
+['G','Deep Work','Cal Newport','Focus is the new superpower','The ability to concentrate without distraction is becoming rare at the same time it is becoming valuable. Shallow busy work feels productive and is not.','When did you last work 60 minutes without checking your phone?','Block 45 minutes tomorrow for one hard task, phone in another room.'],
+['G','Range','David Epstein','Sampling is not wasted time','In messy, unpredictable fields, people who tried several paths often beat early specialists. The trick is turning that range into one clear story.','How do your past switches connect into one story?','Write a three-sentence story linking every job and exam you have done.'],
+['G','The Intelligent Investor','Benjamin Graham','Mr. Market is your servant, not your guide','The market offers prices every day, often silly ones. You may use them, but never let them tell you what something is worth.','Where are you letting other people\'s mood set your value?','Write what you think you are worth on the job market and why, before checking any salary site.'],
+['G','The Intelligent Investor','Benjamin Graham','Margin of safety','Buy only when price is well below value, so that being wrong does not ruin you. The same rule works for time, money and promises.','Where are you running with no margin at all?','Add a buffer to one deadline or budget this week.'],
+['G','The Richest Man in Babylon','George S. Clason','Pay yourself first','A part of all you earn is yours to keep, and it must be taken first, not from what is left.','What percentage of income do you keep before spending?','Set an automatic transfer of a fixed share of your next salary.'],
+['G','Walden','Henry David Thoreau','The real price is life','The cost of a thing is the amount of life you exchange for it. A higher salary that costs your evenings may be expensive.','What are you paying for your current job in hours, health and energy?','Price one purchase or offer in hours of your life instead of money.'],
+['E','The 7 Habits of Highly Effective People','Stephen R. Covey','Begin with the end in mind','Everything is created twice: first in the mind, then in reality. Without the first creation, someone else writes your script.','What should people say about your work at your farewell?','Write the three-line eulogy you want for your career, then compare it to this week.'],
+['E','The 7 Habits of Highly Effective People','Stephen R. Covey','Important beats urgent','Most people live in urgent tasks. Real progress lives in important, not urgent work: planning, learning, relationships, health.','What important task has been sitting for weeks because nothing forced it?','Do 15 minutes of one important, not urgent task before opening email.'],
+['E','The 7 Habits of Highly Effective People','Stephen R. Covey','Work your circle of influence','Proactive people put energy into what they can affect. Complaining about the economy, the boss or the visa grows the circle of concern and shrinks influence.','Which worry this week sits outside your control?','Turn one worry into one action you control, and do it.'],
+['E','Getting Things Done','David Allen','Open loops drain the mind','Every unfinished commitment kept in your head quietly costs attention. Capturing everything in one trusted list frees the mind to think.','How many open loops are in your head right now?','Spend 10 minutes dumping every open task onto one list.'],
+['E','High Output Management','Andrew Grove','Look for leverage','A manager\'s output is the output of the team they influence. The best work is high-leverage: one hour that changes many people\'s hours.','Which of your tasks changes other people\'s work, not just your own?','Find one report or template you can improve once so it saves everyone time.'],
+['E','The Effective Executive','Peter F. Drucker','Know thy time','Effective people start not with tasks but with time: they record where it actually goes and cut what does not matter.','Where did your last workday really go?','Log your time in 30-minute blocks for one day.'],
+['E','The Effective Executive','Peter F. Drucker','Ask what you can contribute','Effective people focus on contribution, not effort. "What results are expected of me?" beats "How busy am I?"','What result would your boss pay double for?','Ask your manager one question: what result would help most this quarter?'],
+['E','The Lean Startup','Eric Ries','Build, measure, learn','The fastest way to the right answer is a small test with real users, not a perfect plan.','Which plan of yours could be tested cheaply this month?','Design one small test for your career switch: a call, a side task, a mini project.'],
+['E','Essentialism','Greg McKeown','Less, but better','If you do not prioritise your life, someone else will. Saying no to good things is how you say yes to great ones.','What good thing should you drop to make room for a great one?','Say no to, or drop, one commitment this week.'],
+['E','The 80/20 Principle','Richard Koch','A few things drive most results','Roughly 20% of inputs create 80% of outputs. Most effort is spread evenly across things that are not equal.','Which 20% of your work produces most of its value?','Rank your tasks by value and cut or delegate the bottom one.'],
+['E','Principles','Ray Dalio','Pain plus reflection equals progress','Mistakes hurt, and the pain is information. Write down what happened, why, and the rule you will follow next time.','What recent mistake still stings?','Turn one recent mistake into a written rule.'],
+['E','Zero to One','Peter Thiel','Find a secret','Ask: what important truth do very few people agree with you on? Progress comes from secrets, not from copying.','What do you believe about your industry that most people do not?','Write your secret in one sentence and one way to test it.'],
+['T','How to Win Friends and Influence People','Dale Carnegie','Do not criticise, condemn or complain','Criticism makes people defend themselves and resent you. People are creatures of emotion, not logic.','Who did you correct this week in a way that made them defensive?','Replace one criticism today with a question.'],
+['T','How to Win Friends and Influence People','Dale Carnegie','Talk in terms of their interests','The only way to influence people is to talk about what they want and show how to get it.','What does your plant manager actually want this quarter?','Rewrite your next proposal starting from the other person\'s goal.'],
+['T','How to Win Friends and Influence People','Dale Carnegie','Let them own the idea','People support ideas they feel they discovered. Plant the idea and let them finish it.','Which of your ideas failed because it felt like yours, not theirs?','In your next meeting, ask a question that leads others to your idea.'],
+['T','The 7 Habits of Highly Effective People','Stephen R. Covey','Seek first to understand','Most people listen with the intent to reply. Understanding first is what earns the right to be understood.','When did you last repeat someone\'s point back before answering?','In one conversation today, summarise the other side before giving your view.'],
+['T','Influence','Robert Cialdini','Reciprocity: give first','People feel a strong pull to return favours. Small, unexpected, personal help opens doors that requests never do.','Who could you help this week without being asked?','Do one small useful thing for a colleague in another department.'],
+['T','Never Split the Difference','Chris Voss','Tactical empathy and labels','Naming the other person\'s emotion ("It seems you are worried about the delay") lowers tension and makes them talk.','Which hard conversation is coming up?','Prepare three labels for the other side\'s likely feelings.'],
+['T','Getting to Yes','Roger Fisher and William Ury','Interests, not positions','Positions are what people say they want; interests are why. Know your best alternative before you negotiate.','In your last dispute, what did the other side really need?','Before your next negotiation, write both sides\' interests and your best alternative.'],
+['T','Crucial Conversations','Patterson, Grenny, McMillan and Switzler','Make it safe','When stakes are high, people go silent or attack because they feel unsafe. Restore safety first, then talk content.','When did a meeting go wrong because someone felt attacked?','Open your next tough conversation by stating what you both want.'],
+['T','Give and Take','Adam Grant','Givers rise, if they protect themselves','Givers fill both the top and the bottom of success rankings. The winners give generously but also guard their own time and goals.','Are you a giver who gets drained, or one who gets ahead?','Help one person today, and say no to one request that only drains you.'],
+['T','The Five Dysfunctions of a Team','Patrick Lencioni','Trust starts with vulnerability','Teams fail when people hide weaknesses and avoid conflict. Admitting what you do not know builds the trust that makes debate safe.','What are you pretending to know at work?','Ask a colleague for help with something you find hard.'],
+['M','Meditations','Marcus Aurelius','You suffer from judgements, not events','Things that happen are not good or bad in themselves. Your judgement about them is what hurts, and that is in your power.','Which event this week did you make heavier with your own judgement?','Rewrite one bad event as a neutral fact, with no adjectives.'],
+['M','Enchiridion','Epictetus','Know what is up to you','Some things are within our control (opinions, choices, effort) and some are not (others, results, reputation). Peace comes from knowing the difference.','How much of your worry is about things outside your control?','Split today\'s worries into two lists: mine and not mine. Act only on the first.'],
+['M','Man\'s Search for Meaning','Viktor E. Frankl','The last human freedom','Everything can be taken from a person but one thing: the freedom to choose one\'s attitude in any situation. Meaning can be found even in suffering.','What meaning could your hardest situation right now carry?','Write one sentence on what this difficult period is teaching you.'],
+['M','Mindset','Carol S. Dweck','Ability is built, not fixed','People who see ability as fixed avoid challenges to protect their image. People who see it as growable seek them, and end up better.','Where are you avoiding a challenge to avoid looking bad?','Add "yet" to one thing you cannot do: "I cannot present well, yet."'],
+['M','USC Law School commencement speech, 2007','Charlie Munger','Avoid envy, resentment and self-pity','Munger called envy, resentment, revenge and self-pity disastrous modes of thought. They cost energy and produce nothing.','Which of the four took the most of your energy this month?','Next time self-pity appears, name it and switch to one small action.'],
+['M','The Snowball','Alice Schroeder','Keep an inner scorecard','Buffett judges himself by his own standard, not by what others think. Would you rather be the best but thought the worst, or the worst but thought the best?','Whose scorecard are you living by?','Write three standards you want to meet even if no one ever sees it.'],
+['M','The Courage to Be Disliked','Ichiro Kishimi and Fumitake Koga','Separate your tasks from theirs','How others judge you is their task, not yours. Much anxiety comes from carrying other people\'s tasks.','Whose opinion are you trying to control?','Name one thing you will stop trying to manage in someone else\'s head.'],
+['M','On the Shortness of Life','Seneca','Life is long if you know how to use it','We do not have too little time; we waste a lot of it, guarding money closely but giving away hours freely.','Who or what took your hours this week without your consent?','Protect one hour tomorrow as if it were money.'],
+['M','Why We Sleep','Matthew Walker','Sleep is the foundation, not a luxury','Short sleep quietly damages memory, mood, judgement and health. No productivity system works on a tired brain.','How many hours did you really sleep this week?','Set a fixed bedtime alarm for tonight and keep it.'],
+['M','Thinking in Bets','Annie Duke','Judge the decision, not the result','Good decisions can have bad outcomes and bad ones can get lucky. Judging by results ("resulting") teaches the wrong lessons.','Which past choice do you regret only because of how it turned out?','Review one old decision: was the process good given what you knew then?'],
+['M','Siddhartha','Hermann Hesse','Wisdom cannot be handed over','Knowledge can be taught, but wisdom must be lived. Each person must find their own path through experience.','What have you only read about but never tried?','Turn one idea from this deck into a real experiment this week.']
+];
+const BZ={"Poor Charlie's Almanack":'穷查理宝典','Guns, Germs, and Steel':'枪炮、病菌与钢铁','The Great Gatsby':'了不起的盖茨比','Berkshire Hathaway Shareholder Letters':'巴菲特致股东的信','Thinking, Fast and Slow':'思考，快与慢','The Most Important Thing':'投资最重要的事','Sapiens':'人类简史','The Black Swan':'黑天鹅','Antifragile':'反脆弱','Big Money Thinks Small':'大钱细思','The Almanack of Naval Ravikant':'纳瓦尔宝典','The Psychology of Money':'金钱心理学','Atomic Habits':'掌控习惯（原子习惯）',"So Good They Can't Ignore You":'优秀到不能被忽视','Deep Work':'深度工作','Range':'成长的边界','The Intelligent Investor':'聪明的投资者','The Richest Man in Babylon':'巴比伦最富有的人','Walden':'瓦尔登湖','The 7 Habits of Highly Effective People':'高效能人士的七个习惯','Getting Things Done':'搞定','High Output Management':'格鲁夫给经理人的第一课','The Effective Executive':'卓有成效的管理者','The Lean Startup':'精益创业','Essentialism':'精要主义','The 80/20 Principle':'80/20 法则','Principles':'原则','Zero to One':'从 0 到 1','How to Win Friends and Influence People':'人性的弱点','Influence':'影响力','Never Split the Difference':'掌控谈话','Getting to Yes':'谈判力','Crucial Conversations':'关键对话','Give and Take':'给予','The Five Dysfunctions of a Team':'团队协作的五大障碍','Meditations':'沉思录','Enchiridion':'手册（爱比克泰德）',"Man's Search for Meaning":'活出生命的意义','Mindset':'终身成长','USC Law School commencement speech, 2007':'芒格 2007 年南加大法学院毕业演讲','The Snowball':'滚雪球','The Courage to Be Disliked':'被讨厌的勇气','On the Shortness of Life':'论生命之短暂','Why We Sleep':'我们为什么要睡觉','Thinking in Bets':'对赌','Siddhartha':'悉达多'};
+const AZ={A:['意识','看懂局势'],G:['发育','攒复利'],E:['操作','把事做成'],T:['配合','赢得人心'],M:['心态','稳住心态']};
+// [title, overlooked, question, action] in the same order as D
+const Z=[
+['激励几乎解释一切','人很少是真的不理性，他们只是在做被奖励的事。评判一个人的行为之前，先弄清他靠什么拿钱、升职、背锅。','这周哪个工作决定，要看清背后的激励才说得通？','挑三个同事，各写一行：他们被奖励的是什么？'],
+['搭建多元思维模型','只懂一个学科，就像拿着锤子的人，看什么都像钉子。优势来自把心理学、数学、生物、会计等几门学科的大道理一起用。','你一直只用“会计这把锤子”在砸哪个问题？','用财务以外的一个道理（心理学、物理、历史）解释一个工作问题。'],
+['起点条件会复利几百年','有些社会领先，是因为作物、牲畜和大陆走向，而不是人更聪明。位置和时机常常胜过天赋。','未来十年，哪个城市或行业给你最强的顺风？','列出两个能让你的技能顺风而不是逆风的地方或行业。'],
+['过去买不回来','盖茨比赚了大钱想重现一个瞬间，钱让他进了那个房间，却没让他进入那种生活。执着于过去的画面，会让你看不见眼前。','你的计划里，有没有哪部分是为了向过去的自己证明什么？','写下你的目标，不和过去的任何人或时刻作比较。'],
+['认清能力圈的边界','能力圈多大不重要，知道边界在哪里才重要。大多数大亏损都发生在圈外一点点的地方。','你真正懂的到哪里为止？哪些只是听起来懂？','画你的能力圈：三件真懂的事，三件只是会说的事。'],
+['寻找护城河','一门生意值得拥有，是因为有持久的东西保护它的利润：品牌、成本、转换成本。职业也有护城河。','五年后，什么会让你很难被替代？','用一句话写下你想被人记住的护城河，再写一步行动。'],
+['眼见即为全部','快思考会用眼前的信息编出一个自信的故事，从不问缺了什么。自信衡量的是故事是否连贯，不是是否真实。','你讲给自己的未来故事里，缺了哪条重要信息？','下次在工作中下判断前，先列出两条你没有的信息。'],
+['第二层思维','第一层思维说：好公司就该买。第二层会问：别人已经怎么想了？价格是不是已经包含了这些？','在职业上，你在跟随大众的哪个第一层看法？','拿一个流行观点（比如“考公最稳”），写下大众忽略了什么。'],
+['金钱和公司都是共同的故事','陌生人能大规模合作，是因为相信同样的虚构：货币、国家、有限公司。正因为大家都信，这些故事才有力量。','哪个共同故事最影响你的选择：工资、地位、户口、头衔？','说出一条你只是因为别人都遵守才遵守的规矩，然后有意识地决定留下还是放弃。'],
+['罕见事件影响最大','很久没出事，并不说明出事的风险小。要为预测不到的冲击做准备，而不是只为平均情况做准备。','哪一件事最能打垮你的计划？你的缓冲在哪？','用一句话写下“如果明天丢了工作或签证”的 B 计划。'],
+['有些东西在压力中成长','脆弱的东西遇冲击就碎，反脆弱的东西反而变强。小而频繁、扛得住的压力让你更强，完全躲开压力反而变脆弱。','你生活里哪部分一受压就会碎，哪部分会成长？','这周加一个小而安全的压力：一次发言、一个新工具、会上一个难问题。'],
+['大多数错误能避免，不是运气差','大亏损通常来自少数几种可避免的错误：情绪化决策、投资不懂的东西、不诚实的管理层、脆弱的资产负债表、追逐风潮。避开它们比找到天才更重要。','这五个陷阱里，你最容易掉进哪个？','写一份五行检查清单，在任何大笔钱或职业决定前对照。'],
+['特定知识教不会','让你致富的知识，对你像玩，对别人像工作。它来自追随真实的好奇心，而不是报最热门的课。','别人常来找你帮什么忙，而你愿意免费做？','写下三件你比同事做得更快、也更享受的事。'],
+['代码和内容是无需许可的杠杆','劳动力和资本需要别人给你；代码和内容不需要任何人批准，还能在你睡觉时替你工作。','有什么东西你做一次，就能替你工作一千次？','今天自动化一个重复任务，或发布一段短内容。'],
+['和长期的人玩长期的游戏','人生中所有回报都来自复利：财富、关系、知识。复利需要时间，也需要你别一次次重来。','哪个游戏你重开了太多次？','选一条未来两年不放弃的路线，写下来。'],
+['存款买的是选择权','没有具体用途的存款并不是闲置的。它让你有底气说不、能等待、能离开一份糟糕的工作。容错空间本身就是收益。','如果今天收入停了，你能撑几个月？','算出你的“跑道”有几个月，把数字写下来。'],
+['“够了”是最难定的数字','每次赚到钱就把目标往后挪，是越来越富却越来越觉得穷的最快方式。定义“够了”是一种能力。','2030 年，对你来说“够了”是什么样子？','写下你的月收入和存款的“够了”数字。'],
+['系统胜过目标','赢家和输家的目标一样，差别在系统。每天进步 1%，一年后会变得认不出来。','你的哪个目标背后没有每日系统？','把一个目标缩成每天两分钟的动作，现在就做一次。'],
+['习惯是给身份投的票','每个行动都是在为你将成为的人投票。改变你对自己的认定，习惯就会跟上。','你这个月的行动在为什么身份投票？','补全这句话并今天做一次：“我是那种……的人。”'],
+['热情跟着精通走','“追随你的热情”是糟糕的建议。热情通常来自先练出稀缺而有价值的技能，也就是能换来自主权的职业资本。','你离哪项稀缺技能的“真正精通”最近？','花 15 分钟刻意练习这项技能，而不只是使用它。'],
+['专注是新的超能力','不受干扰地专注，正变得越来越稀缺，也越来越值钱。忙碌的浅层工作让人觉得高效，其实不是。','你上一次 60 分钟不看手机地工作是什么时候？','明天留出 45 分钟做一件难事，把手机放到另一个房间。'],
+['试错的时间不是浪费','在复杂多变的领域，试过几条路的人常常胜过过早专精的人。关键是把这些经历串成一个清楚的故事。','你过去的几次转换，怎样连成一个故事？','用三句话把你做过的每份工作和每场考试串起来。'],
+['市场先生是仆人，不是向导','市场每天给你报价，常常很荒唐。你可以利用它，但别让它告诉你东西值多少钱。','你在哪里让别人的情绪决定了你的价值？','先写下你认为自己在求职市场值多少、为什么，再去看薪资网站。'],
+['安全边际','只在价格远低于价值时才买，这样就算判断错了也不至于毁掉你。时间、金钱和承诺都适用这条规则。','你在哪件事上完全没留余地？','这周给一个截止日期或预算加上缓冲。'],
+['先付钱给自己','你赚的每一笔钱，都有一部分要留给自己，而且要先拿出来，而不是从花剩的里面存。','你在花钱之前，先留下收入的百分之几？','为下个月工资设一笔固定比例的自动转存。'],
+['真正的价格是生命','一样东西的代价，是你为它付出的生命。一份高薪但吃掉你所有晚上的工作，可能很贵。','你现在的工作，在时间、健康和精力上收了你多少钱？','把一次消费或一个 offer 换算成“要用几小时生命来换”。'],
+['以终为始','任何事都被创造两次：先在脑中，再在现实。没有第一次创造，就是别人在替你写剧本。','你希望离开时，别人怎么评价你的工作？','写下你想要的三句职业“悼词”，再和这周的自己对比。'],
+['重要的胜过紧急的','大多数人活在紧急的事里。真正的进步在重要但不紧急的事里：规划、学习、关系、健康。','哪件重要的事因为不紧急，已经搁了好几周？','打开邮箱之前，先花 15 分钟做一件重要但不紧急的事。'],
+['在影响圈里用力','积极的人把精力放在自己能影响的事上。抱怨经济、老板、签证，只会扩大关注圈、缩小影响圈。','这周的哪个担忧在你控制之外？','把一个担忧变成一个你能控制的行动，并去做。'],
+['未完成的事会耗干大脑','每件放在脑子里的未完成承诺，都在悄悄消耗注意力。把它们全记到一个可信的清单上，大脑才有空思考。','你脑子里现在挂着多少件没收尾的事？','花 10 分钟把所有待办倒到一张清单上。'],
+['寻找杠杆','经理的产出等于他影响的团队的产出。最好的工作是高杠杆的：你的一小时，能改变很多人的很多小时。','你的哪些任务会改变别人的工作，而不只是你自己的？','找一个报表或模板，改进一次就能给所有人省时间。'],
+['了解你的时间','卓有成效的人不从任务开始，而从时间开始：记录时间真正花在哪，砍掉不重要的。','你上一个工作日的时间到底去哪了？','用 30 分钟为单位，记录一天的时间。'],
+['问自己能贡献什么','有效的人关注贡献，而不是努力程度。“别人期待我交出什么结果？”比“我有多忙？”重要。','什么结果是你老板愿意付双倍钱的？','问你的经理一个问题：这个季度什么结果最有帮助？'],
+['构建、测量、学习','找到正确答案最快的办法，是用真实用户做小测试，而不是写一份完美计划。','你的哪个计划这个月就能低成本试一下？','为你的转行设计一个小测试：一通电话、一份兼职任务、一个小项目。'],
+['少，但是更好','如果你不给人生排优先级，别人会替你排。对好事说不，才能对最好的事说是。','你该放下哪件好事，给最好的事腾地方？','这周拒绝或放下一个承诺。'],
+['少数事情决定大部分结果','大约 20% 的投入产生 80% 的产出。大多数努力却被平均撒在并不平等的事情上。','你工作中哪 20% 产生了大部分价值？','给你的任务按价值排序，砍掉或交出最后一个。'],
+['痛苦加反思等于进步','犯错会痛，而痛是信息。写下发生了什么、为什么，以及下次要遵守的规则。','最近哪个错误还让你耿耿于怀？','把一个最近的错误变成一条写下来的规则。'],
+['找到一个秘密','问自己：有什么重要的真相，是很少有人同意你的？进步来自秘密，而不是模仿。','关于你的行业，你相信什么是多数人不信的？','用一句话写下你的“秘密”，再写一个检验它的方法。'],
+['不批评、不指责、不抱怨','批评让人防御、记恨。人是情绪动物，不是逻辑动物。','这周你纠正谁的方式让对方防御了？','今天把一次批评换成一个提问。'],
+['用对方的利益来说话','影响别人唯一的办法，是谈他想要的东西，并告诉他怎么得到。','你们厂长这个季度真正想要什么？','重写你的下一份提案，从对方的目标开始写。'],
+['让对方觉得主意是他的','人会支持自己“发现”的主意。把想法种下，让对方把它说完。','你哪个主意失败，是因为它看起来是你的，而不是他们的？','下次开会，提一个能引导大家走到你想法上的问题。'],
+['先理解别人','大多数人听别人说话，是为了准备回答。先理解对方，才换来被理解的资格。','你上一次先复述对方观点再回答，是什么时候？','今天在一次对话中，先总结对方的意思，再说你的看法。'],
+['互惠：先给予','人有强烈的回报冲动。小而意外、针对个人的帮助，能打开请求打不开的门。','这周你可以主动帮谁一下？','给另一个部门的同事做一件小而有用的事。'],
+['战术同理心和贴标签','说出对方的情绪（“看起来你在担心延误”），能降低紧张，让对方开口。','接下来哪场艰难的对话要来了？','为对方可能的情绪准备三个“标签”。'],
+['看利益，不看立场','立场是对方说他想要什么，利益是他为什么要。谈判前先知道你的最佳替代方案。','你上次的争执里，对方真正需要的是什么？','下次谈判前，写下双方的利益和你的最佳替代方案。'],
+['先营造安全感','利害攸关时，人会沉默或攻击，因为感到不安全。先恢复安全感，再谈内容。','哪次会开砸了，是因为有人觉得被攻击？','下一场难谈的对话，开头先说你们共同想要什么。'],
+['给予者能登顶，前提是保护自己','成功排行榜的最顶端和最底端都是给予者。赢的人慷慨付出，同时守住自己的时间和目标。','你是被掏空的给予者，还是会胜出的那种？','今天帮一个人，同时拒绝一个只会消耗你的请求。'],
+['信任从示弱开始','团队失败，是因为大家掩饰弱点、回避冲突。承认自己不懂，才能建立让争论变得安全的信任。','你在工作中假装懂什么？','就一件你觉得难的事，向同事求助。'],
+['让你痛苦的是判断，不是事件','发生的事本身无所谓好坏，伤人的是你对它的判断，而判断在你掌控之中。','这周哪件事被你自己的判断变得更沉重？','把一件糟心事改写成不带形容词的客观事实。'],
+['分清什么由你决定','有些事在我们掌控之内（看法、选择、努力），有些不在（别人、结果、名声）。平静来自分清两者。','你的担忧里，有多少是关于你控制不了的事？','把今天的担忧分成两列：我的、不是我的。只对第一列行动。'],
+['人最后的自由','一个人的一切都可以被夺走，唯独一样：在任何处境下选择自己态度的自由。即使在苦难中也能找到意义。','你现在最难的处境，可能承载着什么意义？','用一句话写下这段艰难时期正在教你什么。'],
+['能力是练出来的，不是固定的','认为能力固定的人，为了面子回避挑战；认为能力可以成长的人主动迎接挑战，最后变得更好。','你在哪里为了不丢面子而回避挑战？','给一件你做不到的事加上“暂时”：“我暂时还讲不好。”'],
+['远离嫉妒、怨恨和自怜','芒格说嫉妒、怨恨、报复和自怜都是灾难性的思维方式。它们耗尽精力，却什么也不产出。','这个月，这四样里哪一样最耗你的精力？','下次自怜冒出来时，叫出它的名字，然后转去做一个小动作。'],
+['用内部记分卡','巴菲特用自己的标准评判自己，而不是看别人怎么想。你愿意当世界上最好的、却被认为最差，还是当最差的、却被认为最好？','你在按谁的记分卡生活？','写下三条即使没人看见你也要达到的标准。'],
+['课题分离','别人怎么评价你，是他的课题，不是你的。很多焦虑来自背着别人的课题。','你在试图控制谁的看法？','说出一件你决定不再去管别人脑子里怎么想的事。'],
+['会用的人，生命并不短','我们并不是时间太少，而是浪费太多：对钱看得很紧，对时间却随手送人。','这周谁或什么没经你同意就拿走了你的时间？','明天像保护钱一样保护一小时。'],
+['睡眠是地基，不是奢侈品','睡不够会悄悄损害记忆、情绪、判断和健康。大脑累了，什么效率系统都没用。','这周你真正睡了多少小时？','今晚设一个固定的睡觉闹钟，并且遵守。'],
+['评判决定，而不是结果','好决定也可能有坏结果，坏决定也可能走运。只看结果（“结果论”）会让你学到错误的教训。','你后悔的哪个决定，只是因为结果不好？','复盘一个旧决定：按当时掌握的信息，决策过程好不好？'],
+['智慧无法传授','知识可以教，智慧只能亲身经历。每个人都要通过经历找到自己的路。','有什么你只读过、却从没试过？','这周把这里的一个理念变成一次真实的实验。']
+];
+// Chinese for Frontier voices: [said, takeaway, where]
+const VZ=[
+['他说自己不照搬任何一个人，而是融合三位：价值投资和风控学巴菲特、芒格，科技叙事和增长学马斯克，个人品牌学特朗普。他的英语口语是看《学徒》学的。','给每项能力找一个榜样，组合成你自己的打法，而不是照搬一个英雄。','金明对话，律动 BlockBeats 报道'],
+['他卖掉了约八到九成他称为“激进仓位”的以太坊，资金主要转向偏科技的美股，保留英伟达。看好 AI 应用，谨慎看待传统硬件，因资金过度集中而对纳斯达克 100 略偏空。','连加密圈创始人也会区分“底仓”和“激进仓位”，并转向下一个十年的增长方向。','采访'],
+['他说 AI 和量子计算的风险让他更看空比特币，认为市场没有计入 AI 辅助的数学进步可能攻破早期无保护钱包的风险。','问问自己：哪项新技术会打破你计划所依赖的前提？','采访'],
+['他认为 AI 智能体很快会自主交易，因此数字身份、链上支付、资产管理和可信结算会成为核心需求。光有智能不够，还需要可验证的身份和资金能力。','财务和 AI 正在交汇：支付和信任的“管道”，正是商科背景的人能切入的地方。','日本 WebX 2026 大会线上演讲'],
+['2023 年美国 SEC 就 TRX、BTT 起诉他，2026 年 3 月报道达成和解。2026 年他起诉 World Liberty Financial 并被反诉，公开分手纠纷也招致广泛批评。','学他的叙事和品牌能力，不要照搬他的冒险方式，也别把他当道德榜样。','公开记录'],
+['“如果我今天是个年轻人，我毫无疑问会立志成为世界上最会用 AI 的人。”他会大量尝试不同的工具和模型，不断创建新的智能体。','作为会计，你的优势不是躲开 AI，而是成为工厂里最会用 AI 的那个人。','柏林 GTC 媒体问答'],
+['“AI 会改变每一份工作，但工作的任务和工作的目的不是一回事。”会用 AI 的人可能会取代你。谈失败：“我们学会了永远不把失败看作成功的反面。”','把你工作的“任务”和“目的”分开列：任务交给自动化，目的牢牢握在自己手里。','卡内基梅隆大学毕业典礼'],
+['他曾警告 AI 可能消除一半初级白领工作；这次他说，如果 AI 做了一份工作的 90%，“每个人都去做剩下的 10%”，这个角色反而可能变大。但“AI 的发展速度比以往所有技术都快”，冲击可能来得很快。','往需要判断和人际关系的那 10% 靠：分析、说服、决策。','与摩根大通 CEO 戴蒙同台的发布会']
+];
+
+const K='idea-gym-v1';
+let S={done:{},notes:{},days:[]};
+try{const raw=localStorage.getItem(K);if(raw){const p=JSON.parse(raw);S={done:p.done||{},notes:p.notes||{},days:p.days||[]}}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const now=new Date();const today=dk(now);
+// seeded order so every day has a fixed card
+const order=D.map((_,i)=>i);let seed=20261209;
+for(let i=order.length-1;i>0;i--){seed=seed*16807%2147483647;const j=seed%(i+1);[order[i],order[j]]=[order[j],order[i]]}
+const dayNum=Math.floor(new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime()/864e5);
+// weekly plan: Mon Awareness, Tue Teamwork, Wed Execution, Thu Teamwork, Fri Growth, Sat Mindset, Sun review
+const WEEK={1:'A',2:'T',3:'E',4:'T',5:'G',6:'M',0:'R'};
+const wd=now.getDay();const wk=Math.floor((dayNum+3)/7);
+const pickFor=(ab,slot,per)=>{const pool=order.filter(i=>D[i][0]===ab);return pool[(wk*per+slot)%pool.length]};
+const todayIdx=wd===0?-1:pickFor(WEEK[wd],wd===4?1:0,WEEK[wd]==='T'?2:1);
+let cur=todayIdx;
+const sig={
+A:'<circle cx="130" cy="130" r="110" fill="#fff" opacity=".35"/><circle cx="130" cy="130" r="62" fill="#3f8fb5" opacity=".85"/><circle cx="148" cy="112" r="20" fill="#fff"/>',
+G:'<path d="M130 240V110" stroke="#3f8fb5" stroke-width="16" stroke-linecap="round"/><path d="M130 150C70 150 50 100 60 60c50 0 75 35 70 90z" fill="#fff" opacity=".6"/><path d="M130 120c55 0 75-45 65-85-45 0-70 30-65 85z" fill="#3f8fb5" opacity=".8"/>',
+E:'<path d="M150 20 60 150h60l-20 100 100-140h-62z" fill="#3f8fb5" opacity=".85"/><circle cx="130" cy="130" r="118" fill="none" stroke="#fff" stroke-width="14" opacity=".5"/>',
+T:'<circle cx="95" cy="130" r="70" fill="#fff" opacity=".5"/><circle cx="165" cy="130" r="70" fill="#3f8fb5" opacity=".75"/>',
+M:'<path d="M130 230C40 170 30 110 70 80c30-22 50-5 60 15 10-20 30-37 60-15 40 30 30 90-60 150z" fill="#3f8fb5" opacity=".85"/><circle cx="130" cy="130" r="120" fill="none" stroke="#fff" stroke-width="12" opacity=".45"/>'};
+const $=id=>document.getElementById(id);
+const bl=(en,z)=>'<span class="en">'+esc(en)+'</span><span class="zh">'+esc(z)+'</span>';
+const bz=b=>BZ[b]||b;
+let lang='both';try{lang=localStorage.getItem('idea-gym-lang')||'both'}catch(e){}
+function setLang(l){lang=l;document.documentElement.classList.remove('lang-en','lang-zh');if(l!=='both')document.documentElement.classList.add('lang-'+l);try{localStorage.setItem('idea-gym-lang',l)}catch(e){}document.querySelectorAll('#langs .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.l===l)))}
+document.querySelectorAll('#langs .chip').forEach(c=>c.addEventListener('click',()=>setLang(c.dataset.l)));
+setLang(lang);
+function renderReview(){
+  const card=$('card');card.style.setProperty('--c','var(--gold)');
+  const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6);const from=dk(mon);
+  const done=Object.keys(S.done).filter(i=>S.done[i]>=from&&S.done[i]<=today).map(Number);
+  const key='r'+today;
+  card.innerHTML='<svg class="sig" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="110" fill="none" stroke="#e9c27d" stroke-width="12" opacity=".6"/><path d="M130 40l18 54 56 2-44 34 16 54-46-32-46 32 16-54-44-34 56-2z" fill="#e9c27d" opacity=".7"/></svg>'+
+  '<div class="meta"><span class="tag">'+bl('Sunday','周日')+'</span><span class="tag l">'+bl('Weekly review','每周复盘')+'</span></div>'+
+  '<h2>'+bl('Look back on your week','回顾这一周')+'</h2>'+
+  '<div class="box"><h3>'+bl('Done this week','本周完成')+'</h3><p>'+(done.length?done.map(i=>bl(D[i][3],Z[i][0])).join('<br>'):bl('Nothing yet. That is fine: pick one idea below and start small.','本周还没有完成的卡片。没关系，从下面挑一张，从小处开始。'))+'</p></div>'+
+  '<div class="box"><h3>'+bl('Three lines','写三行')+'</h3><p>'+bl('1. Which drills did you do? 2. Which one helped most? 3. Which ability do you want to train next week?','1. 本周做了哪几练？ 2. 最有收获的是哪一次？ 3. 下周最想练哪项能力？')+'</p><label for="note" class="small" style="display:block;margin:8px 0 4px">'+bl('Your review, saved in this browser','你的复盘（只保存在本浏览器）')+'</label><textarea id="note">'+esc(S.notes[key]||'')+'</textarea></div>'+
+  '<div class="row"><button class="ghost" id="nextBtn">'+bl('Browse ideas','浏览卡片')+'</button></div>';
+  $('note').addEventListener('input',e=>{S.notes[key]=e.target.value;save()});
+  $('nextBtn').addEventListener('click',()=>{cur=order[0];renderCard();});
+}
+function renderCard(){
+  if(cur<0){renderReview();return}
+  const [a,book,au,t,why,q,act]=D[cur];const z=Z[cur];const ab=AB[a];const got=!!S.done[cur];
+  const card=$('card');card.style.setProperty('--c',ab.c);
+  card.innerHTML='<svg class="sig" viewBox="0 0 260 260" aria-hidden="true">'+sig[a]+'</svg>'+
+  '<div class="meta"><span class="tag">'+(cur===todayIdx?bl("Today's idea",'今日理念'):bl('Idea '+(cur+1)+' of '+D.length,'第 '+(cur+1)+' / '+D.length+' 张'))+'</span><span class="tag l">'+bl(ab.n+' · '+ab.d,AZ[a][0]+' · '+AZ[a][1])+'</span></div>'+
+  '<h2>'+bl(t,z[0])+'</h2><div class="book">'+bl(book+', '+au,'《'+bz(book)+'》，'+au)+'</div>'+
+  '<div class="box"><h3>'+bl('What most people miss','大众忽略的点')+'</h3><p>'+bl(why,z[1])+'</p></div>'+
+  '<div class="box"><h3>'+bl('Think','思考')+'</h3><p>'+bl(q,z[2])+'</p><label for="note" class="small" style="display:block;margin:8px 0 4px">'+bl('Your answer, saved in this browser','写下你的回答（只保存在本浏览器）')+'</label><textarea id="note">'+esc(S.notes[cur]||'')+'</textarea></div>'+
+  '<div class="box"><h3>'+bl('Do today, 15 minutes','今日行动（15 分钟）')+'</h3><p>'+bl(act,z[3])+'</p></div>'+
+  '<div class="row"><button id="doneBtn" class="'+(got?'done':'')+'">'+(got?bl('Done, +10 XP earned','已完成 +10 经验'):bl('I did it, +10 XP','我做到了 +10 经验'))+'</button><button class="ghost" id="nextBtn">'+bl('Next idea','下一张')+'</button><button class="ghost" id="randBtn">'+bl('Surprise me','随机一张')+'</button>'+(cur!==todayIdx?'<button class="ghost" id="todayBtn">'+bl('Back to today','回到今日')+'</button>':'')+'</div>';
+  $('note').addEventListener('input',e=>{S.notes[cur]=e.target.value;save()});
+  $('doneBtn').addEventListener('click',toggleDone);
+  $('nextBtn').addEventListener('click',()=>{cur=(cur+1)%D.length;renderCard();});
+  $('randBtn').addEventListener('click',()=>{let n=cur;while(n===cur)n=Math.floor(Math.random()*D.length);cur=n;renderCard();});
+  const tb=$('todayBtn');if(tb)tb.addEventListener('click',()=>{cur=todayIdx;renderCard();});
+}
+function toggleDone(){
+  if(S.done[cur]){delete S.done[cur]}else{S.done[cur]=today;if(!S.days.includes(today))S.days.push(today);burst()}
+  save();renderAll();
+}
+function burst(){
+  const cols=['#e9c27d','#8fd0f2','#c4b9f0','#93e0d2','#ffffff'];
+  for(let i=0;i<40;i++){const s=document.createElement('i');s.className='conf';s.style.left=Math.random()*100+'vw';s.style.background=cols[i%5];s.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),1900)}
+}
+function streak(){
+  const set=new Set(S.days);let n=0;const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  if(!set.has(dk(d)))d.setDate(d.getDate()-1);
+  while(set.has(dk(d))){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function renderStats(){
+  const tot=Object.keys(S.done).length;const xp=tot*10;const lv=1+Math.floor(tot/5);
+  $('lvl').innerHTML='<span class="pill">'+bl('Level','等级')+' <b>'+lv+'</b></span><span class="pill"><b>'+xp+'</b> '+bl('XP','经验')+'</span><span class="pill"><b>'+streak()+'</b> '+bl('day streak','天连续')+'</span>';
+  $('stats').innerHTML=Object.keys(AB).map(k=>{const all=D.filter(r=>r[0]===k).length;const got=D.filter((r,i)=>r[0]===k&&S.done[i]).length;const p=Math.round(got/all*100);
+    return '<div class="stat"><span>'+bl(AB[k].n,AZ[k][0])+'</span><div class="bar"><i style="width:'+Math.max(p,2)+'%;background:'+AB[k].c+'"></i></div><span>'+got+'/'+all+'</span></div>'}).join('');
+  const set=new Set(S.days);let h='';
+  for(let i=27;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);const k=dk(d);h+='<i class="'+(set.has(k)?'on ':'')+(i===0?'today':'')+'" title="'+k+'"></i>'}
+  $('streak').innerHTML=h;
+  const days=S.days.filter(k=>{const p=k.split('-');const d=new Date(+p[0],p[1]-1,+p[2]);return (now-d)/864e5<28}).length;
+  $('streaktxt').innerHTML=days?bl(days+' active days in the last four weeks. One idea a day keeps the stars lit.','最近四周点亮了 '+days+' 天。每天一张，让星星一直亮着。'):bl("Finish today's idea to light your first star.",'完成今日理念，点亮第一颗星。');
+}
+let filter='all';
+function renderChips(){
+  const opts=[['all','All','全部']].concat(Object.keys(AB).map(k=>[k,AB[k].n,AZ[k][0]]));
+  $('chips').innerHTML=opts.map(([k,n,zn])=>'<button class="chip" data-k="'+k+'" aria-pressed="'+(filter===k)+'">'+bl(n,zn)+'</button>').join('');
+  $('chips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.k;renderChips();renderDeck()}));
+}
+function renderDeck(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=D.map((r,i)=>[r,i]).filter(([r])=>(filter==='all'||r[0]===filter)&&(!q||(r[3]+' '+r[1]+' '+r[2]+' '+r[4]+' '+Z[D.indexOf(r)].join(' ')+' '+bz(r[1])).toLowerCase().includes(q)));
+  $('deck').innerHTML=list.length?list.map(([r,i])=>'<button class="mini'+(S.done[i]?' got':'')+'" data-i="'+i+'" style="--c:'+AB[r[0]].c+'"><small>'+bl(AB[r[0]].n,AZ[r[0]][0])+'</small><b>'+bl(r[3],Z[i][0])+'</b><small>'+bl(r[1],'《'+bz(r[1])+'》')+'</small><span class="ck">'+(S.done[i]?bl('Done','已完成'):bl('Not yet','未完成'))+'</span></button>').join(''):'<div class="empty">'+bl('No ideas match. Try another word.','没有匹配的卡片，换个词试试。')+'</div>';
+  $('deck').querySelectorAll('.mini').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;renderCard();$('card').scrollIntoView({behavior:'smooth',block:'start'})}));
+}
+// [who, colour, date, where, what they said, takeaway, source label, url, warn]
+const V=[
+['Justin Sun','var(--M)','22 Oct 2026','Conversation reported by BlockBeats','Says he copies no single person but blends three: Buffett and Munger for value investing and risk control, Musk for technology narrative and growth, Trump for personal branding. He learned spoken English by watching The Apprentice.','Build your own mix of role models, one per ability, instead of copying one hero.','KuCoin News','https://www.kucoin.com/news/flash/justin-sun-reveals-his-strategy-a-blend-of-buffett-musk-and-trump'],
+['Justin Sun','var(--M)','17 Oct 2026','Interview','Sold about 80 to 90% of what he calls his aggressive ETH position and moved mainly into tech-tilted US stocks, keeping NVIDIA. Upbeat on AI applications, cautious on traditional hardware, slightly bearish on the Nasdaq 100 because money is so concentrated.','Even a crypto founder separates base assets from aggressive bets and rotates toward where the next decade\'s growth is.','Crypto Briefing via TradingView','https://www.tradingview.com/news/cryptobriefing:de39dbfeb094b:0-justin-sun-sells-most-of-his-eth-and-moves-into-us-stocks/'],
+['Justin Sun','var(--M)','16 Oct 2026','Interview','Said AI and quantum risks made him more bearish on Bitcoin, arguing the market has not priced in the chance that AI-assisted maths could crack old unprotected wallets.','Ask what new technology could break the assumptions your plan rests on.','TokenPost','https://www.tokenpost.com/news/technology/35533'],
+['Justin Sun','var(--M)','July 2026','WebX 2026, Japan (online keynote)','Argued AI agents will soon trade on their own, so digital identity, on-chain payments, asset management and trusted settlement become core needs. Intelligence alone is not enough without verifiable identity and money.','Finance skills plus AI are converging: the plumbing of payments and trust is where business people fit in.','Odaily (TRON column, company content)','https://www.odaily.news/zh-CN/post/5211904'],
+['Context on Justin Sun','var(--soft)','2023 to 2026','Public record','The SEC sued him in 2023 over TRX and BTT; a settlement was reported in March 2026. In 2026 he sued World Liberty Financial and was countersued, and his public breakup dispute drew wide criticism.','Learn from his ideas on narrative and branding; do not copy the risk-taking or treat him as a moral model.','Wikipedia, with linked reports','https://en.wikipedia.org/wiki/Justin_Sun',1],
+['Jensen Huang, NVIDIA','var(--G)','Nov 2026','GTC Berlin press Q&A','"If I were a young person today, I would, without a doubt, aim to become the world\'s best user of AI." He would try many tools and models and keep launching new agents.','Your edge as an accountant is not avoiding AI but being the person in the plant who uses it best.','ShiftMag','https://shiftmag.dev/jensen-huangs-advice-to-young-developers-become-the-worlds-best-user-of-ai-13274/'],
+['Jensen Huang, NVIDIA','var(--G)','May 2026','Carnegie Mellon commencement','"AI will change every job, but the tasks of a job and its purpose are not the same." Someone who uses AI well may replace you. On failure: "we learned never to see failure as the opposite of success."','List your job\'s tasks and its purpose separately. Automate tasks, own the purpose.','36Kr (full speech text)','https://eu.36kr.com/en/p/3804251203427842'],
+['Dario Amodei, Anthropic','var(--T)','5 May 2026','Briefing with JPMorgan\'s Jamie Dimon','Having warned that AI could remove half of entry-level white-collar work, he argued that if AI does 90% of a job, "everyone does the 10%", and that role can grow. But "AI is moving faster than all these previous technologies," so disruption can come fast.','Move toward the 10% that needs judgement and relationships: analysis, persuasion, decisions.','Fortune','https://fortune.com/2026/05/05/dario-amodei-jevons-paradox-will-ai-wipe-out-white-collar-jobs']
+];
+function renderVoices(){
+  const WZ={'Justin Sun':'孙宇晨','Context on Justin Sun':'孙宇晨的背景','Jensen Huang, NVIDIA':'黄仁勋，英伟达','Dario Amodei, Anthropic':'Dario Amodei，Anthropic'};
+  $('voices').innerHTML=V.map((v,i)=>'<div class="voice'+(v[8]?' warn':'')+'" style="--c:'+v[1]+'"><div class="who">'+bl(v[0],WZ[v[0]]||v[0])+'</div><div class="when">'+esc(v[2])+' · '+bl(v[3],VZ[i][2])+'</div><p>'+bl(v[4],VZ[i][0])+'</p><p class="take">'+bl('Takeaway: '+v[5],'启发：'+VZ[i][1])+'</p><a href="'+esc(v[7])+'" target="_blank" rel="noopener">'+bl('Source: ','来源：')+esc(v[6])+'</a></div>').join('');
+}
+renderVoices();
+function renderWeek(){
+  const names=[['Mon','周一',1],['Tue','周二',2],['Wed','周三',3],['Thu','周四',4],['Fri','周五',5],['Sat','周六',6],['Sun','周日',0]];
+  $('week').innerHTML=names.map(([en,z,d])=>{const ab=WEEK[d];const c=ab==='R'?'var(--gold)':AB[ab].c;const nm=ab==='R'?bl('Review','复盘'):bl(AB[ab].n,AZ[ab][0]);return '<div class="wd'+(d===wd?' now':'')+'" style="--c:'+c+'"><b>'+bl(en,z)+'</b><span>'+nm+'</span></div>'}).join('');
+}
+renderWeek();
+function renderAll(){renderCard();renderStats();renderDeck()}
+$('q').addEventListener('input',renderDeck);
+renderChips();renderAll();
+}
+</script>
 </body>
 </html>
