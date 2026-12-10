@@ -161,9 +161,12 @@ html:not(.lang-zh):not(.lang-en) .step .box h3 .zh{display:block;margin:2px 0 0;
 .radar text{font:700 14px Quicksand,'PingFang SC',sans-serif;fill:var(--ink);text-anchor:middle}
 .radar text.en{font-size:11px;fill:var(--soft)}
 .ranks{display:grid;gap:6px;margin:6px 0 4px}
-.rk{display:grid;grid-template-columns:5.6em 1fr auto;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.rk{display:grid;grid-template-columns:1fr auto;grid-template-areas:'n b' 'r r';gap:4px 8px;align-items:center;font-weight:700;font-size:15px;margin-bottom:4px}
+.rk>span:first-child{grid-area:n;white-space:nowrap}
+.rk .bar{grid-area:r}
+.rk .badge{grid-area:b}
 .rk .badge{font:700 12px Quicksand,'PingFang SC',sans-serif;border-radius:999px;padding:2px 10px;background:var(--c);color:#1d3557;white-space:nowrap}
-.rk .bar{height:9px}
+.rk .bar{height:10px}
 .weak{margin-top:10px;padding:10px 12px;border-radius:14px;background:light-dark(rgba(233,194,125,.22),rgba(233,194,125,.14));font-size:14px}
 .weak button{min-height:34px;padding:0 14px;font-size:14px;margin-top:6px}
 .toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-30px);opacity:0;z-index:20;padding:14px 22px;border-radius:999px;background:linear-gradient(180deg,#f1d79f,#e2b866);color:#1d3557;font:700 17px Quicksand,'PingFang SC',sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:all .35s;pointer-events:none;text-align:center;max-width:92vw}
@@ -230,7 +233,7 @@ html:not(.lang-zh):not(.lang-en) :is(.rk,.weak,.cq .yr,.badge,.litbtn,.starmap .
       <h1>Idea Gym <span class="zh h1z">思想健身房</span></h1>
       <p><span class="en">A system, not a quote wall: first read the version of the era, then train five abilities layer by layer. 238 classic books sit under the principles they support. Each day: one idea, one question, one 15-minute drill.</span><span class="zh">不是名言墙，是一套体系：先看懂时代的版本，再一层一层练五项能力。238 本经典书挂在它们支撑的原理下面。每天：一个理念、一个问题、一个 15 分钟练习。</span></p><div class="langs" id="langs"><button class="chip" data-l="both">双语</button><button class="chip" data-l="zh">中文</button><button class="chip" data-l="en">English</button></div>
     </div>
-    <div class="lvl" id="lvl"></div>
+    <div class="lvl"><div class="lvl" id="lvl"></div><span class="pill" id="cloud" style="font-size:13px"></span></div>
   </header>
 
   <section class="sys" id="sys">
@@ -291,7 +294,7 @@ html:not(.lang-zh):not(.lang-en) :is(.rk,.weak,.cq .yr,.badge,.litbtn,.starmap .
   </section>
 
   <footer>
-    <span class="en">Ideas are short paraphrased summaries of each book's argument, not direct quotes. Progress and notes are saved only in this browser.</span><span class="zh">卡片内容是对各书观点的概括，不是原文引用。进度和笔记只保存在你自己的浏览器里。</span>
+    <span class="en">Ideas are short paraphrased summaries of each book's argument, not direct quotes. Progress and notes sync to your Claude account when you open the page on claude.ai; elsewhere they stay on this device.</span><span class="zh">卡片内容是对各书观点的概括，不是原文引用。在 claude.ai 打开时，进度和笔记会同步到你的 Claude 账号；在其他地址打开则只存在本机。</span>
   </footer>
 </div>
 
@@ -442,7 +445,22 @@ const VZ=[
 const K='idea-gym-v1';
 let S={done:{},notes:{},days:[],lit:{},ch:{}};
 try{const raw=localStorage.getItem(K);if(raw){const p=JSON.parse(raw);S={done:p.done||{},notes:p.notes||{},days:p.days||[],lit:p.lit||{},ch:p.ch||{}}}}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}cloudSave()};
+// ===== cloud sync (works when opened on claude.ai while signed in) =====
+let CLOUD=null,cT=null,cloudState='local';
+function cloudBadge(){const el=document.getElementById('cloud');if(!el)return;
+  el.innerHTML=cloudState==='on'?bl('☁ Saved to your Claude account','☁ 已云端保存（Claude 账号）'):cloudState==='saving'?bl('☁ Saving…','☁ 保存中…'):cloudState==='err'?bl('Cloud save failed, kept on this device','云端保存失败，已存本机'):bl('Saved on this device only','仅保存在本机');}
+function cloudSave(){if(!CLOUD)return;cloudState='saving';cloudBadge();clearTimeout(cT);cT=setTimeout(()=>{CLOUD.set({s:JSON.stringify(S),at:Date.now()}).then(()=>{cloudState='on';cloudBadge()}).catch(()=>{cloudState='err';cloudBadge()})},1200)}
+function mergeState(r){const o=k=>Object.assign({},r[k]||{},S[k]||{});
+  const notes=Object.assign({},r.notes||{});Object.keys(S.notes||{}).forEach(k=>{if((S.notes[k]||'').length>=(notes[k]||'').length)notes[k]=S.notes[k]});
+  S={done:o('done'),lit:o('lit'),ch:o('ch'),notes:notes,days:[...new Set([...(r.days||[]),...(S.days||[])])]}}
+(async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db');const user=await claude.use('user');if(!db||!user)return;
+  const id=await user.id();if(!id)return;const ref=db.collection('data/users/'+id).doc('state');
+  const snap=await ref.get();
+  if(snap.exists){const d=snap.data();try{const r=JSON.parse(d.s||'{}');mergeState(r)}catch(e){}}
+  CLOUD=ref;cloudState='on';try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+  if(typeof renderAll==='function'){renderSys();renderMap();renderChal();renderAll()}cloudSave();
+}catch(e){cloudState='err';cloudBadge()}})();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const now=new Date();const today=dk(now);
@@ -478,7 +496,7 @@ function renderReview(){
   '<div class="meta"><span class="tag">'+bl('Sunday','周日')+'</span><span class="tag l">'+bl('Weekly review','每周复盘')+'</span></div>'+
   '<h2>'+bl('Look back on your week','回顾这一周')+'</h2>'+
   '<div class="box"><h3>'+bl('Done this week','本周完成')+'</h3><p>'+(done.length?done.map(i=>bl(D[i][3],Z[i][0])).join('<br>'):bl('Nothing yet. That is fine: pick one idea below and start small.','本周还没有完成的卡片。没关系，从下面挑一张，从小处开始。'))+'</p></div>'+
-  '<div class="box"><h3>'+bl('Three lines','写三行')+'</h3><p>'+bl('1. Which drills did you do? 2. Which one helped most? 3. Which ability do you want to train next week?','1. 本周做了哪几练？ 2. 最有收获的是哪一次？ 3. 下周最想练哪项能力？')+'</p><label for="note" class="small" style="display:block;margin:8px 0 4px">'+bl('Your review, saved in this browser','你的复盘（只保存在本浏览器）')+'</label><textarea id="note">'+esc(S.notes[key]||'')+'</textarea></div>'+
+  '<div class="box"><h3>'+bl('Three lines','写三行')+'</h3><p>'+bl('1. Which drills did you do? 2. Which one helped most? 3. Which ability do you want to train next week?','1. 本周做了哪几练？ 2. 最有收获的是哪一次？ 3. 下周最想练哪项能力？')+'</p><label for="note" class="small" style="display:block;margin:8px 0 4px">'+bl('Your review (auto-saved)','你的复盘（自动保存）')+'</label><textarea id="note">'+esc(S.notes[key]||'')+'</textarea></div>'+
   '<div class="row"><button class="ghost" id="nextBtn">'+bl('Browse ideas','浏览卡片')+'</button></div>';
   $('note').addEventListener('input',e=>{S.notes[key]=e.target.value;save()});
   $('nextBtn').addEventListener('click',()=>{cur=order[0];renderCard();});
@@ -491,7 +509,7 @@ function renderCard(){
   '<div class="meta"><span class="tag">'+(cur===todayIdx?bl("Today's idea",'今日理念'):bl('Idea '+(cur+1)+' of '+D.length,'第 '+(cur+1)+' / '+D.length+' 张'))+'</span><span class="tag l">'+bl(ab.n+' · '+ab.d,AZ[a][0]+' · '+AZ[a][1])+'</span>'+(PID[bookPid[book]]?'<span class="tag sysl" data-p="'+bookPid[book]+'">'+bl('System '+bookPid[book]+': '+PID[bookPid[book]][1].n[0],'体系 '+bookPid[book]+'：'+PID[bookPid[book]][1].n[1])+'</span>':'')+'</div>'+
   '<h2>'+bl(t,z[0])+'</h2><div class="book">'+bl(book+', '+au,'《'+bz(book)+'》，'+au)+'</div>'+
   '<div class="box"><h3>'+bl('What most people miss','大众忽略的点')+'</h3><p>'+bl(why,z[1])+'</p></div>'+
-  '<div class="box"><h3>'+bl('Think','思考')+'</h3><p>'+bl(q,z[2])+'</p><label for="note" class="small" style="display:block;margin:8px 0 4px">'+bl('Your answer, saved in this browser','写下你的回答（只保存在本浏览器）')+'</label><textarea id="note">'+esc(S.notes[cur]||'')+'</textarea></div>'+
+  '<div class="box"><h3>'+bl('Think','思考')+'</h3><p>'+bl(q,z[2])+'</p><label for="note" class="small" style="display:block;margin:8px 0 4px">'+bl('Your answer (auto-saved)','写下你的回答（自动保存）')+'</label><textarea id="note">'+esc(S.notes[cur]||'')+'</textarea></div>'+
   '<div class="box"><h3>'+bl('Do today, 15 minutes','今日行动（15 分钟）')+'</h3><p>'+bl(act,z[3])+'</p></div>'+
   '<div class="row"><button id="doneBtn" class="'+(got?'done':'')+'">'+(got?bl('Done, +10 XP earned','已完成 +10 经验'):bl('I did it, +10 XP','我做到了 +10 经验'))+'</button><button class="ghost" id="nextBtn">'+bl('Next idea','下一张')+'</button><button class="ghost" id="randBtn">'+bl('Surprise me','随机一张')+'</button>'+(cur!==todayIdx?'<button class="ghost" id="todayBtn">'+bl('Back to today','回到今日')+'</button>':'')+'</div>';
   $('note').addEventListener('input',e=>{S.notes[cur]=e.target.value;save()});
@@ -828,7 +846,7 @@ function gotoP(pid){if(!PID[pid])return;curL=PID[pid][0].k;localStorage.setItem(
 document.addEventListener('click',e=>{const t=e.target.closest('.sysl');if(t)gotoP(t.dataset.p)});
 renderSys();
 renderMap();renderChal();
-renderChips();renderAll();
+renderChips();renderAll();cloudBadge();
 }
 </script>
 </body>
