@@ -151,6 +151,61 @@ html.lang-en .wd .zh,html.lang-zh .wd .en{display:none}
 html:not(.lang-zh):not(.lang-en) :is(.small,.q,summary,.vt th,.step h3,.pill,.tag,.ladder button) .zh{margin-left:.45em}
 html:not(.lang-zh):not(.lang-en) .step .box h3 .zh{display:block;margin:2px 0 0;font-size:.8em}
 @media(max-width:600px){.vt{min-width:600px}}
+
+/* ===== Play layer: ranks, radar, star map, challenge ===== */
+.radarw{display:grid;place-items:center;margin:-4px 0 6px}
+.radar{width:min(100%,300px);height:auto;overflow:visible}
+.radar .grid{fill:none;stroke:var(--line);stroke-width:1.5}
+.radar .ax{stroke:var(--line);stroke-width:1.5}
+.radar .shape{fill:rgba(63,143,181,.28);stroke:var(--gold);stroke-width:3;stroke-linejoin:round;transition:all .5s}
+.radar text{font:700 14px Quicksand,'PingFang SC',sans-serif;fill:var(--ink);text-anchor:middle}
+.radar text.en{font-size:11px;fill:var(--soft)}
+.ranks{display:grid;gap:6px;margin:6px 0 4px}
+.rk{display:grid;grid-template-columns:5.6em 1fr auto;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.rk .badge{font:700 12px Quicksand,'PingFang SC',sans-serif;border-radius:999px;padding:2px 10px;background:var(--c);color:#1d3557;white-space:nowrap}
+.rk .bar{height:9px}
+.weak{margin-top:10px;padding:10px 12px;border-radius:14px;background:light-dark(rgba(233,194,125,.22),rgba(233,194,125,.14));font-size:14px}
+.weak button{min-height:34px;padding:0 14px;font-size:14px;margin-top:6px}
+.toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-30px);opacity:0;z-index:20;padding:14px 22px;border-radius:999px;background:linear-gradient(180deg,#f1d79f,#e2b866);color:#1d3557;font:700 17px Quicksand,'PingFang SC',sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:all .35s;pointer-events:none;text-align:center;max-width:92vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.starmap{border-radius:28px;padding:clamp(12px,2vw,22px);overflow:hidden;background:linear-gradient(180deg,#14284f,#1f3d6e 60%,#2d5a8c);border:1.5px solid var(--edge)}
+.starmap svg{width:100%;height:auto;display:block}
+.starmap .cl{stroke:rgba(255,255,255,.35);stroke-width:2}
+.starmap .cl.on{stroke:#e9c27d;stroke-width:3}
+.starmap .flow{stroke:rgba(255,255,255,.22);stroke-width:1.5;stroke-dasharray:4 8;fill:none}
+.starmap .st{cursor:pointer}
+.starmap .st circle.core{fill:#cfe3f5;transition:all .3s}
+.starmap .st.on circle.core{fill:#ffe7a8}
+.starmap .st circle.halo{fill:#e9c27d;opacity:0;transition:opacity .3s}
+.starmap .st.on circle.halo{opacity:.35;animation:tw 2.6s ease-in-out infinite}
+.starmap .st:hover circle.core,.starmap .st:focus circle.core{fill:#fff;r:13}
+.starmap .st:focus{outline:none}
+.starmap .st:focus-visible circle.halo{opacity:.6}
+.starmap text{font:700 13px Quicksand,'PingFang SC',sans-serif;fill:#dbe9f7;text-anchor:middle}
+.starmap text.ln{font-size:17px;fill:#fff}
+.starmap text.ln.done{fill:#ffe7a8}
+.starmap text.en{font-size:11px;fill:#a9c0da}
+.starmap .legend{color:#dbe9f7;font-size:14px;margin:6px 4px 0}
+.starmap .legend .zh{color:#c9dcf0}
+html:not(.lang-zh):not(.lang-en) .cq .reveal .zh{display:block;margin-top:6px}
+#starmap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){#starmap svg{min-width:760px}}
+html:not(.lang-zh):not(.lang-en) .cq .opts button .zh{display:block;margin:2px 0 0;font-weight:500;color:var(--soft)}
+.chal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.cq{border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;border-top:6px solid var(--c,var(--gold))}
+.cq .yr{font:700 13px Quicksand,sans-serif;color:var(--teal)}
+.cq h3{font-size:20px;line-height:1.3}
+.cq p{margin:0}
+.cq .opts{display:grid;gap:8px}
+.cq .opts button{background:var(--glass2);color:var(--ink);border:1.5px solid var(--line);box-shadow:none;text-align:left;border-radius:16px;padding:10px 14px;min-height:46px;font:600 15px/1.35 Nunito,'PingFang SC',sans-serif;height:auto}
+.cq .opts button[disabled]{cursor:default;transform:none}
+.cq .opts button.best{border-color:#3fb58a;background:light-dark(rgba(147,224,210,.45),rgba(60,160,130,.3))}
+.cq .opts button.picked:not(.best){border-color:#d98a6a;background:light-dark(rgba(240,190,160,.35),rgba(200,120,90,.25))}
+.cq .reveal{background:var(--glass2);border-radius:16px;padding:12px 14px;border-left:4px solid var(--gold)}
+.cq .reveal b{display:block;margin-bottom:4px}
+.sysl{background:none;border:0;box-shadow:none;color:var(--teal);padding:0;min-height:0;font:700 15px Quicksand,sans-serif;text-decoration:underline;cursor:pointer}
+.litbtn{justify-self:start}
+html:not(.lang-zh):not(.lang-en) :is(.rk,.weak,.cq .yr,.badge,.litbtn,.starmap .legend) .zh{margin-left:.4em}
 </style>
 </head>
 <body>
@@ -190,8 +245,10 @@ html:not(.lang-zh):not(.lang-en) .step .box h3 .zh{display:block;margin:2px 0 0;
     <aside class="side">
       <div class="sheet">
         <h3><span class="en">Your five abilities</span><span class="zh">你的五项能力</span></h3>
-        <div id="stats"></div>
-        <p class="small"><span class="en">Each idea you complete adds XP to its ability. Teamwork is the one to push hardest.</span><span class="zh">每完成一个理念，对应能力加经验。最该加强的是“配合”。</span></p>
+        <div class="radarw" id="radar"></div>
+        <div id="stats" class="ranks"></div>
+        <div id="weak"></div>
+        <p class="small"><span class="en">XP: idea card +10, principle drill (lights a star) +20, version challenge answered well +10 to Awareness. Ranks: Stardust, Moon, Planet, Star, Galaxy, Universe.</span><span class="zh">经验：完成理念卡 +10；完成原则练习（点亮星星）+20；版本挑战答对，意识 +10。段位：星尘、月亮、行星、恒星、星系、宇宙。</span></p>
       </div>
       <div class="sheet">
         <h3><span class="en">This week's plan</span><span class="zh">每周安排</span></h3>
@@ -203,6 +260,17 @@ html:not(.lang-zh):not(.lang-en) .step .box h3 .zh{display:block;margin:2px 0 0;
         <p class="small" id="streaktxt"></p>
       </div>
     </aside>
+  </section>
+
+  <section class="lib" id="mapsec">
+    <div class="libhead"><h2><span class="en">Star map</span><span class="zh">星图</span></h2><span class="pill" id="litcount"></span></div>
+    <div class="starmap"><div id="starmap"></div><p class="legend"><span class="en">Each star is one principle. Do its 15-minute drill, press "Light this star", and it turns gold. Light every star in a layer to complete the constellation. Tap a star to jump to it.</span><span class="zh">每颗星是一条原则。做完它的 15 分钟练习，点“点亮这颗星”，它就变成金色。一层的星全部点亮，星座就完成了。点星星可以跳到那条原则。</span></p></div>
+  </section>
+
+  <section class="lib" id="chalsec">
+    <div class="libhead"><h2><span class="en">Version challenge</span><span class="zh">版本挑战</span></h2><span class="pill" id="chscore"></span></div>
+    <p class="small" style="margin:-4px 0 14px"><span class="en">Real moments from history. You stand at that moment, without knowing the ending. Pick a move, then see what actually happened. "Best" means best in hindsight, judged by the principles; nobody knew the ending then.</span><span class="zh">历史上的真实时刻。你站在那一刻，不知道结局。先选一个做法，再看真实发生了什么。“最佳”是事后用原则判断的，当时谁也不知道结局。</span></p>
+    <div class="chal" id="chal"></div>
   </section>
 
   <section class="lib">
@@ -372,8 +440,8 @@ const VZ=[
 ];
 
 const K='idea-gym-v1';
-let S={done:{},notes:{},days:[]};
-try{const raw=localStorage.getItem(K);if(raw){const p=JSON.parse(raw);S={done:p.done||{},notes:p.notes||{},days:p.days||[]}}}catch(e){}
+let S={done:{},notes:{},days:[],lit:{},ch:{}};
+try{const raw=localStorage.getItem(K);if(raw){const p=JSON.parse(raw);S={done:p.done||{},notes:p.notes||{},days:p.days||[],lit:p.lit||{},ch:p.ch||{}}}}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -433,8 +501,9 @@ function renderCard(){
   const tb=$('todayBtn');if(tb)tb.addEventListener('click',()=>{cur=todayIdx;renderCard();});
 }
 function toggleDone(){
+  const before=rankSnap();
   if(S.done[cur]){delete S.done[cur]}else{S.done[cur]=today;if(!S.days.includes(today))S.days.push(today);burst()}
-  save();renderAll();
+  save();renderAll();rankCheck(before);
 }
 function burst(){
   const cols=['#e9c27d','#8fd0f2','#c4b9f0','#93e0d2','#ffffff'];
@@ -446,11 +515,37 @@ function streak(){
   while(set.has(dk(d))){n++;d.setDate(d.getDate()-1)}
   return n;
 }
+// ===== ranks and radar =====
+const RANKS=[[0,'Stardust','星尘','#cfe3f5'],[10,'Moon','月亮','#d9e4ef'],[30,'Planet','行星','#8fd0f2'],[60,'Star','恒星','#e9c27d'],[100,'Galaxy','星系','#c4b9f0'],[150,'Universe','宇宙','#93e0d2']];
+const ABK=['A','G','E','T','M'];
+function abXP(k){
+  let x=D.reduce((n,r,i)=>n+(r[0]===k&&S.done[i]?10:0),0);
+  if(typeof SYS!=='undefined'){const L=SYS.find(l=>l.k===k);if(L)x+=L.P.filter(p=>S.lit[p.id]).length*20}
+  if(k==='A'&&typeof CH!=='undefined')x+=CH.filter(c=>S.ch[c.id]===c.b).length*10;
+  return x}
+function rankOf(x){let r=RANKS[0];for(const R of RANKS)if(x>=R[0])r=R;return r}
+function totalXP(){let t=ABK.reduce((n,k)=>n+abXP(k),0);if(typeof SYS!=='undefined')t+=SYS[0].P.filter(p=>S.lit[p.id]).length*20;return t}
+function rankSnap(){const o={};ABK.forEach(k=>o[k]=rankOf(abXP(k))[1]);return o}
+function rankCheck(before){const after=rankSnap();const up=ABK.filter(k=>after[k]!==before[k]&&RANKS.findIndex(r=>r[1]===after[k])>RANKS.findIndex(r=>r[1]===before[k]));
+  if(up.length){const k=up[0];const R=rankOf(abXP(k));toast(bl(AB[k].n+' ranked up: '+R[1]+'!',AZ[k][0]+' 升段：'+R[2]+'！'));burst()}}
+let tT;function toast(h){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.innerHTML=h;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2800)}
+function radarSVG(){
+  const cx=150,cy=140,R=95,max=150;const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+  let g='';[.25,.5,.75,1].forEach(f=>{g+='<polygon class="grid" points="'+ABK.map((_,i)=>pt(i,R*f).join(',')).join(' ')+'"/>'});
+  ABK.forEach((_,i)=>{const [x,y]=pt(i,R);g+='<line class="ax" x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'"/>'});
+  const sh=ABK.map((k,i)=>pt(i,Math.max(6,R*Math.min(abXP(k),max)/max)).join(',')).join(' ');
+  g+='<polygon class="shape" points="'+sh+'"/>';
+  ABK.forEach((k,i)=>{const [x,y]=pt(i,R+30);const yy=i===0?y-6:y;g+='<text class="zh" x="'+x+'" y="'+yy+'">'+AZ[k][0]+'</text><text class="en" x="'+x+'" y="'+(yy+15)+'">'+AB[k].n+'</text>'});
+  return '<svg class="radar" viewBox="0 0 300 290" role="img" aria-label="Five-ability radar">'+g+'</svg>'}
 function renderStats(){
-  const tot=Object.keys(S.done).length;const xp=tot*10;const lv=1+Math.floor(tot/5);
-  $('lvl').innerHTML='<span class="pill">'+bl('Level','等级')+' <b>'+lv+'</b></span><span class="pill"><b>'+xp+'</b> '+bl('XP','经验')+'</span><span class="pill"><b>'+streak()+'</b> '+bl('day streak','天连续')+'</span>';
-  $('stats').innerHTML=Object.keys(AB).map(k=>{const all=D.filter(r=>r[0]===k).length;const got=D.filter((r,i)=>r[0]===k&&S.done[i]).length;const p=Math.round(got/all*100);
-    return '<div class="stat"><span>'+bl(AB[k].n,AZ[k][0])+'</span><div class="bar"><i style="width:'+Math.max(p,2)+'%;background:'+AB[k].c+'"></i></div><span>'+got+'/'+all+'</span></div>'}).join('');
+  const tot=totalXP();const lv=1+Math.floor(tot/50);const OR=rankOf(Math.floor(tot/5));
+  $('lvl').innerHTML='<span class="pill">'+bl('Rank','段位')+' <b>'+bl(OR[1],OR[2])+'</b></span><span class="pill">'+bl('Level','等级')+' <b>'+lv+'</b></span><span class="pill"><b>'+tot+'</b> '+bl('XP','经验')+'</span><span class="pill"><b>'+streak()+'</b> '+bl('day streak','天连续')+'</span>';
+  $('radar').innerHTML=radarSVG();
+  $('stats').innerHTML=ABK.map(k=>{const x=abXP(k);const R=rankOf(x);const ri=RANKS.indexOf(R);const nx=RANKS[ri+1];const p=nx?Math.round((x-R[0])/(nx[0]-R[0])*100):100;
+    return '<div class="rk"><span>'+bl(AB[k].n,AZ[k][0])+'</span><div class="bar" title="'+x+' XP"><i style="width:'+Math.max(p,3)+'%;background:'+AB[k].c+'"></i></div><span class="badge" style="--c:'+R[3]+'">'+bl(R[1],R[2])+' · '+x+'</span></div>'}).join('');
+  if(typeof SYS!=='undefined'){const wk=ABK.slice().sort((a,b)=>abXP(a)-abXP(b)||(a==='T'?-1:1))[0];const L=SYS.find(l=>l.k===wk);const nx=L.P.find(p=>!S.lit[p.id]);
+    $('weak').innerHTML='<div class="weak">'+bl('Weakest now: '+AB[wk].n+'.','当前短板：'+AZ[wk][0]+'。')+(nx?' '+bl('Next star to light: '+nx.id+' '+nx.n[0],'下一颗该点亮的星：'+nx.id+' '+nx.n[1])+'<br><button class="ghost sysl2" data-p="'+nx.id+'">'+bl('Go train it','去练这一条')+'</button>':'')+'</div>';
+    const b=$('weak').querySelector('.sysl2');if(b)b.onclick=()=>gotoP(b.dataset.p)}
   const set=new Set(S.days);let h='';
   for(let i=27;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);const k=dk(d);h+='<i class="'+(set.has(k)?'on ':'')+(i===0?'today':'')+'" title="'+k+'"></i>'}
   $('streak').innerHTML=h;
@@ -653,12 +748,86 @@ function renderSys(){
     '<p>'+bl(p.why[0],p.why[1])+'</p>'+
     '<div><div class="small" style="margin:0 0 6px;font-weight:700">'+bl('Original text','原文')+'</div>'+quoteHTML(p.o)+(p.o2?quoteHTML(p.o2):'')+'</div>'+
     '<div class="box"><h3>'+bl('Drill, 15 minutes','练习（15 分钟）')+'</h3><p>'+bl(p.d[0],p.d[1])+'</p></div>'+
+    '<button class="litbtn'+(S.lit[p.id]?' done':'')+'" data-p="'+p.id+'">'+(S.lit[p.id]?bl('Star lit, +20 XP','已点亮 +20 经验'):bl('I did the drill: light this star, +20 XP','做完练习，点亮这颗星 +20 经验'))+'</button>'+
     '<details><summary>'+bl(bks.length+' books behind this principle','支撑这条原理的 '+bks.length+' 本书')+'</summary><div class="bks">'+bks.map(b=>'<span><span class="en">'+esc(b[0])+'</span><span class="zh">《'+esc(b[1])+'》</span> · '+esc(b[2])+'</span>').join('')+'</div></details></div>'}).join('')+'</div>';
   $('ladder').querySelectorAll('button').forEach(b=>b.onclick=()=>{curL=b.dataset.k;localStorage.setItem('idea-gym-layer',curL);renderSys()});
+  lay.querySelectorAll('.litbtn').forEach(b=>b.onclick=()=>toggleLit(b.dataset.p));
+}
+function toggleLit(pid){
+  const before=rankSnap();const L=PID[pid][0];
+  if(S.lit[pid]){delete S.lit[pid]}else{S.lit[pid]=today;if(!S.days.includes(today))S.days.push(today);burst();
+    if(L.P.every(p=>S.lit[p.id]))setTimeout(()=>toast(bl('Constellation complete: '+L.n[0]+'!','星座完成：'+L.n[1]+'！')),300)}
+  save();renderSys();renderStats();renderMap();
+  const el=$('p-'+pid);if(el)el.querySelector('.litbtn').focus({preventScroll:true});
+  rankCheck(before);
+}
+// ===== star map =====
+const MAPPOS={V:[[70,250],[120,170],[190,215]],A:[[250,120],[320,80],[365,150],[300,200]],G:[[420,260],[480,205],[540,265]],E:[[590,120],[650,70],[710,125],[665,185]],T:[[760,280],[810,215],[880,250],[850,325]],M:[[900,110],[950,60],[985,140],[930,185]]};
+function renderMap(){
+  let g='';let lit=0,n=0;const firsts=[];
+  SYS.forEach(L=>{const P=MAPPOS[L.k];const done=L.P.every(p=>S.lit[p.id]);
+    for(let i=0;i<L.P.length-1;i++){const on=S.lit[L.P[i].id]&&S.lit[L.P[i+1].id];g+='<line class="cl'+(on?' on':'')+'" x1="'+P[i][0]+'" y1="'+P[i][1]+'" x2="'+P[i+1][0]+'" y2="'+P[i+1][1]+'"/>'}
+    firsts.push([P[0],P[P.length-1]]);
+    const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]);const lx=(Math.min(...xs)+Math.max(...xs))/2;const ly=L.k==='T'||L.k==='G'||L.k==='V'?Math.max(...ys)+46:Math.min(...ys)-34;
+    g+='<text class="ln zh'+(done?' done':'')+'" x="'+lx+'" y="'+ly+'">'+L.no+' '+L.n[1]+(done?' ✦':'')+'</text><text class="en" x="'+lx+'" y="'+(ly+15)+'">'+L.n[0]+'</text>';
+    L.P.forEach((p,i)=>{n++;if(S.lit[p.id])lit++;const [x,y]=P[i];
+      g+='<g class="st'+(S.lit[p.id]?' on':'')+'" tabindex="0" role="button" data-p="'+p.id+'" aria-label="'+p.id+' '+esc(p.n[0])+(S.lit[p.id]?' (lit)':'')+'"><title>'+p.id+' '+esc(p.n[1])+' / '+esc(p.n[0])+'</title><circle class="halo" cx="'+x+'" cy="'+y+'" r="22"/><circle class="core" cx="'+x+'" cy="'+y+'" r="'+(S.lit[p.id]?11:8)+'"/><text x="'+x+'" y="'+(y+28)+'">'+p.id+'</text></g>'})});
+  let f='';for(let i=0;i<firsts.length-1;i++){const a=firsts[i][1],b=firsts[i+1][0];f+='<path class="flow" d="M'+a[0]+' '+a[1]+' Q'+((a[0]+b[0])/2)+' '+(Math.min(a[1],b[1])-60)+' '+b[0]+' '+b[1]+'"/>'}
+  let bg='';let sd=7;for(let i=0;i<70;i++){sd=sd*16807%2147483647;const x=sd%1000;sd=sd*16807%2147483647;const y=sd%410;bg+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%7?1:1.8)+'" fill="#fff" opacity="'+(i%3?.35:.7)+'"/>'}
+  $('starmap').innerHTML='<svg viewBox="0 0 1040 410" role="group" aria-label="Star map of 22 principles">'+bg+f+g+'</svg>';
+  $('litcount').innerHTML=bl(lit+' / '+n+' stars lit','已点亮 '+lit+' / '+n+' 颗');
+  $('starmap').querySelectorAll('.st').forEach(e=>{e.onclick=()=>gotoP(e.dataset.p);e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();gotoP(e.dataset.p)}}});
+}
+// ===== version challenge =====
+// [id, colour, year en, year zh, title en, title zh, situation en, situation zh, [[opt en, opt zh]...], best index, what happened en, zh, principle id]
+const CH=[
+{id:'jp89',c:'var(--gold)',y:['Tokyo, December 1989','东京，1989 年 12 月'],t:['The top of the Japanese bubble?','日本泡沫的顶点？'],
+ s:['The Nikkei closes the year at a record 38,915. Land prices have soared for years; people say Japanese property never falls. You have saved a solid sum.','日经指数以 38,915 点创历史纪录收年。地价连涨多年，人人都说日本地产永远不跌。你攒下了一笔不小的钱。'],
+ o:[['Borrow more and buy a Tokyo flat before prices rise further','加杠杆买东京房子，趁还没再涨'],['Put everything into Japanese stocks','全部买入日本股票'],['Keep cash, spread the rest abroad, avoid new debt','留现金，其余分散到海外，不新增负债']],b:2,
+ r:['The Nikkei fell to about 14,300 by August 1992, more than 60% down, and did not close above its 1989 peak until February 2024, 34 years later. Land prices fell for over a decade. Borrowers were hit hardest.','到 1992 年 8 月日经跌到约 14,300 点，跌幅超过六成；直到 2024 年 2 月才重新收在 1989 年高点之上，用了 34 年。地价下跌了十多年，借钱买的人受伤最重。'],p:'V1'},
+{id:'gold49',c:'var(--gold)',y:['California, 1849','加州，1849 年'],t:['Gold rush','淘金热'],
+ s:['Gold has been found at Sutter\'s Mill. Tens of thousands rush west to dig. You have a little capital and can choose your role.','萨特磨坊发现了金子，几万人涌向西部挖金。你有一点本钱，可以选择自己的角色。'],
+ o:[['Buy a claim and dig','买块地，自己挖'],['Sell tools, food and clothes to the miners','卖工具、食物、衣服给淘金者'],['Stay home, it is a fad','待在家里，这只是一阵风']],b:1,
+ r:['Most diggers earned little once costs were paid. Merchants did better: Samuel Brannan, who sold supplies, is often called California\'s first millionaire, and Levi Strauss built a lasting business selling goods and later work trousers.','大多数挖金者扣掉成本赚得很少。卖货的人反而赚得多：卖物资的 Samuel Brannan 常被称为加州第一个百万富翁，李维·斯特劳斯靠卖货、后来卖工装裤做成了百年企业。'],p:'V2'},
+{id:'kodak75',c:'var(--gold)',y:['Rochester, 1975','罗切斯特，1975 年'],t:['Kodak invents the digital camera','柯达发明了数码相机'],
+ s:['A Kodak engineer, Steve Sasson, builds the first digital camera. Film is Kodak\'s cash machine. You sit on the management team.','柯达工程师 Steve Sasson 造出了第一台数码相机。胶卷是柯达的印钞机。你在管理层。'],
+ o:[['Protect film; digital would eat our profits','保护胶卷业务，数码会吃掉我们的利润'],['Move people and money into digital early, even if it hurts film','尽早把人和钱转向数码，哪怕伤到胶卷'],['Wait and see what rivals do','观望，看对手怎么做']],b:1,
+ r:['Kodak kept film at the centre for decades. Digital and then phone cameras took over, and Kodak filed for bankruptcy protection in January 2012. The company that invented the new version was beaten by it.','柯达几十年都以胶卷为中心。数码相机、后来的手机拍照接管了市场，柯达在 2012 年 1 月申请破产保护。发明新版本的公司，被新版本打败了。'],p:'V3'},
+{id:'nokia07',c:'var(--gold)',y:['Espoo, 2007','埃斯波，2007 年'],t:['A touchscreen phone appears','触屏手机出现了'],
+ s:['Nokia is the world\'s largest phone maker. Apple shows the iPhone: no keyboard, pricey, weak battery. Many in the industry laugh.','诺基亚是全球最大的手机厂商。苹果发布 iPhone：没有键盘、价格贵、电池差。很多业内人士在笑。'],
+ o:[['Ignore it, our phones are tougher and cheaper','不理它，我们的手机更耐用更便宜'],['Treat it as a new version: rebuild around software and touch','把它当成新版本：围绕软件和触屏重做'],['Copy the look but keep the old system','模仿外观，系统不变']],b:1,
+ r:['Nokia moved slowly and kept its old software too long. Within six years it agreed (September 2013) to sell its phone business to Microsoft. Being the best in the old version made it hard to switch.','诺基亚转得慢，旧系统用得太久。不到六年，2013 年 9 月就同意把手机业务卖给微软。在旧版本里最强，反而最难转身。'],p:'V3'},
+{id:'dot00',c:'var(--gold)',y:['New York, March 2000','纽约，2000 年 3 月'],t:['Everyone is an internet genius','人人都是互联网天才'],
+ s:['The Nasdaq hits 5,048. Friends double their money on any stock ending in ".com". Your colleague says you are a fool for holding boring assets.','纳斯达克涨到 5,048 点。朋友买任何带“.com”的股票都翻倍。同事说你还拿着无聊资产，太傻。'],
+ o:[['Go all in on internet stocks','全仓互联网股票'],['Believe in the internet, but size bets small and avoid debt','相信互联网，但仓位小、不借钱'],['Sell everything and short the market with leverage','全部卖掉，再加杠杆做空']],b:1,
+ r:['By October 2002 the Nasdaq had fallen about 78%, and it took until 2015 to regain the peak. The internet was real (Amazon survived, though its stock fell over 90%), but most bubble firms died. Right on the trend, wrong on price and leverage, still loses.','到 2002 年 10 月纳斯达克跌了约 78%，直到 2015 年才回到高点。互联网是真的（亚马逊活了下来，但股价也跌了九成多），但大多数泡沫公司死了。方向对，价格和杠杆错，照样会输。'],p:'A3'},
+{id:'ltcm98',c:'var(--gold)',y:['Greenwich, 1998','格林威治，1998 年'],t:['The geniuses\' fund','天才们的基金'],
+ s:['Long-Term Capital Management is run by star traders and two Nobel prize winners. Its models say big losses are almost impossible. It borrows about 25 times its capital. You are offered a chance to invest.','长期资本管理公司由明星交易员和两位诺贝尔奖得主管理。模型显示大亏几乎不可能。它借了大约 25 倍于本金的钱。有人邀请你投资。'],
+ o:[['Invest, these are the smartest people alive','投，这是世界上最聪明的人'],['Pass: brilliant, but leverage can knock you out in one bad event','不投：人再聪明，杠杆也能让一次意外把你清零'],['Invest and borrow to invest more','投，还借钱多投']],b:1,
+ r:['After Russia defaulted in August 1998, LTCM lost about 4.6 billion dollars in under four months. The New York Fed organised a 3.6 billion dollar rescue by 14 banks. Intelligence did not protect against leverage.','1998 年 8 月俄罗斯违约后，长期资本不到四个月亏了约 46 亿美元。纽约联储组织 14 家银行出资 36 亿美元救助。聪明挡不住杠杆。'],p:'M4'},
+{id:'gfc08',c:'var(--gold)',y:['October 2008','2008 年 10 月'],t:['Panic after Lehman','雷曼倒下之后的恐慌'],
+ s:['Lehman Brothers went bankrupt in September. Stocks are crashing; headlines say the system may collapse. You have no debt and some savings.','雷曼兄弟 9 月破产。股市暴跌，头条说金融体系可能崩溃。你没有负债，有些存款。'],
+ o:[['Sell everything and wait for things to calm down','全部卖掉，等平静了再说'],['Buy good businesses slowly, with money you will not need for years','用多年用不到的钱，分批买好公司'],['Borrow heavily to buy the bottom','大量借钱抄底']],b:1,
+ r:['Buffett had put 5 billion dollars into Goldman Sachs in September and wrote in the New York Times that October: "Be fearful when others are greedy, and be greedy when others are fearful." US stocks bottomed in March 2009 and then rose for years. Heavy borrowers who bought too early could still be wiped out first.','巴菲特 9 月向高盛投资 50 亿美元，10 月在《纽约时报》写道：“别人贪婪时恐惧，别人恐惧时贪婪。”美股在 2009 年 3 月见底，之后涨了很多年。但借重金太早抄底的人，可能在见底前就被清零。'],p:'M1'},
+{id:'wto01',c:'var(--gold)',y:['China, December 2001','中国，2001 年 12 月'],t:['China joins the WTO','中国加入世贸'],
+ s:['China joins the World Trade Organization. You are a graduate choosing a first job.','中国加入世界贸易组织。你是刚毕业的学生，正在选第一份工作。'],
+ o:[['A safe local job far from trade','一个离外贸很远的稳定本地工作'],['A job near the new flow: export firms, foreign companies, audit of them','靠近新流向的工作：出口企业、外企、给它们做审计'],['Wait a few years to see how it goes','等几年看看再说']],b:1,
+ r:['China\'s exports grew from about 266 billion dollars in 2001 to about 1.4 trillion in 2008, roughly five times. Foreign firms, exporters and the Big Four hired fast and paid well. People who stood next to that flow rose with it.','中国出口从 2001 年约 2,660 亿美元增长到 2008 年约 1.4 万亿美元，大约五倍。外企、出口企业和四大大量招人、薪水高。站在这股流向旁边的人，跟着起来了。'],p:'V2'}
+];
+function renderChal(){
+  const good=CH.filter(c=>S.ch[c.id]===c.b).length,ans=CH.filter(c=>S.ch[c.id]!==undefined).length;
+  $('chscore').innerHTML=bl(good+' / '+CH.length+' best moves · '+ans+' answered','最佳 '+good+' / '+CH.length+' · 已答 '+ans);
+  $('chal').innerHTML=CH.map(c=>{const a=S.ch[c.id];const done=a!==undefined;const P=PID[c.p];
+    return '<div class="cq glass" style="--c:'+c.c+'"><div class="yr">'+bl(c.y[0],c.y[1])+'</div><h3>'+bl(c.t[0],c.t[1])+'</h3><p>'+bl(c.s[0],c.s[1])+'</p><div class="small" style="font-weight:700">'+bl('What do you do?','你会怎么做？')+'</div><div class="opts">'+
+    c.o.map((o,i)=>'<button data-c="'+c.id+'" data-i="'+i+'"'+(done?' disabled':'')+' class="'+(done&&i===c.b?'best ':'')+(done&&i===a?'picked':'')+'">'+(done&&i===c.b?'✓ ':'')+bl(o[0],o[1])+'</button>').join('')+'</div>'+
+    (done?'<div class="reveal"><b>'+(a===c.b?bl('Best move in hindsight. +10 Awareness XP','事后看是最佳选择，意识 +10 经验'):bl('What actually happened','真实发生了什么'))+'</b>'+bl(c.r[0],c.r[1])+'<div style="margin-top:8px">'+bl('Principle: ','对应原则：')+'<button class="sysl" data-p="'+c.p+'">'+c.p+' '+bl(P[1].n[0],P[1].n[1])+'</button></div></div><button class="ghost" data-reset="'+c.id+'" style="align-self:flex-start;min-height:36px;font-size:14px">'+bl('Try again','重新作答')+'</button>':'')+'</div>'}).join('');
+  $('chal').querySelectorAll('.opts button:not([disabled])').forEach(b=>b.onclick=()=>{const before=rankSnap();const c=CH.find(x=>x.id===b.dataset.c);S.ch[c.id]=+b.dataset.i;if(S.ch[c.id]===c.b)burst();save();renderChal();renderStats();rankCheck(before)});
+  $('chal').querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{delete S.ch[b.dataset.reset];save();renderChal();renderStats()});
 }
 function gotoP(pid){if(!PID[pid])return;curL=PID[pid][0].k;localStorage.setItem('idea-gym-layer',curL);renderSys();const el=$('p-'+pid);if(el){el.querySelector('details').open=true;el.scrollIntoView({behavior:'smooth',block:'start'})}}
 document.addEventListener('click',e=>{const t=e.target.closest('.sysl');if(t)gotoP(t.dataset.p)});
 renderSys();
+renderMap();renderChal();
 renderChips();renderAll();
 }
 </script>
